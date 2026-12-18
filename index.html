@@ -3,471 +3,539 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Γραπτή Εργασία 1 - ΠΛΗΠΡΟ 2026-2027</title>
+<title>ΠΛΗΠΡΟ 2026-2027 – ΓΕ1, ΓΕ2 &amp; Ασκήσεις</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { min-height: 100%; font-family: Arial, sans-serif; color: #fff; }
-body {
-  background: linear-gradient(135deg, #1a0025 0%, #3b0a57 50%, #1a0025 100%);
-  padding: 12px; min-height: 100vh;
-}
+body { background: linear-gradient(135deg, #1a0025, #3b0a57, #1a0025); padding: 10px; min-height: 100vh; }
 
-/* ==== Διακοσμητικές εικόνες ==== */
-.bg-img {
-  position: fixed; z-index: 1; cursor: zoom-in;
-  transition: transform 0.2s ease;
-  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));
-}
-.bg-img:hover { transform: scale(1.04); }
-.bg-ema      { top: 12px;    left: 12px;  width: clamp(90px, 11vw, 190px);  opacity: 0.92; }
-.bg-code     { top: 12px;    right: 12px; width: clamp(130px, 19vw, 340px); opacity: 0.92; }
-.bg-ikonidio { bottom: 12px; right: 12px; width: clamp(70px, 9vw, 140px);   opacity: 0.9; }
-.bg-code3    { bottom: 12px; left: 12px;  width: clamp(180px, 24vw, 440px); opacity: 0.97; }
+.bg-img { position: fixed; z-index: 1; cursor: zoom-in; transition: transform 0.2s; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6)); }
+.bg-img:hover { transform: scale(1.05); }
+.bg-ema { top: 10px; left: 10px; width: clamp(80px, 10vw, 170px); opacity: 0.9; }
+.bg-code { top: 10px; right: 10px; width: clamp(120px, 17vw, 320px); opacity: 0.9; }
+.bg-ikonidio { bottom: 10px; right: 10px; width: clamp(65px, 8vw, 130px); opacity: 0.85; }
+.bg-code3 { bottom: 10px; left: 10px; width: clamp(170px, 22vw, 420px); opacity: 0.95; }
 
-/* ==== Header ==== */
-.brand-header {
-  position: relative; z-index: 2;
-  text-align: center; padding: 10px 0 14px;
-}
-.brand-header h1 {
-  font-size: clamp(20px, 3vw, 30px);
-  color: #ffd700; text-shadow: 2px 2px 8px #000; letter-spacing: 1px;
-}
-.brand-header p {
-  font-size: clamp(11px, 1.4vw, 14px);
-  color: #ffd700; margin-top: 4px; font-weight: bold;
-}
-.brand-header .meta {
-  font-size: clamp(10px, 1.2vw, 12px);
-  color: #bbb; margin-top: 6px;
-}
+.brand-header { position: relative; z-index: 2; text-align: center; padding: 10px 0 12px; }
+.brand-header h1 { font-size: clamp(19px, 2.8vw, 28px); color: #ffd700; text-shadow: 2px 2px 8px #000; letter-spacing: 1px; }
+.brand-header p { font-size: clamp(11px, 1.3vw, 13px); color: #ffd700; margin-top: 4px; font-weight: bold; }
 
-/* ==== Tabs ==== */
-.tabs {
-  position: relative; z-index: 2;
-  display: flex; justify-content: center; gap: 6px;
-  margin: 10px auto 18px; max-width: 900px; flex-wrap: wrap;
-}
-.tab {
-  flex: 1 1 140px; padding: 10px 12px;
-  font-size: clamp(12px, 1.4vw, 14px);
-  font-weight: bold; font-family: Arial, sans-serif;
-  border: 2px solid #8a2be2; border-radius: 8px;
-  background: rgba(36, 0, 47, 0.8); color: #fff;
-  cursor: pointer; transition: all 0.2s;
-}
+.ge-tabs { position: relative; z-index: 2; display: flex; justify-content: center; gap: 8px; margin: 10px auto; max-width: 760px; flex-wrap: wrap; }
+.tab-ge { flex: 1 1 180px; padding: 12px 14px; font-size: clamp(12px, 1.4vw, 14px); font-weight: bold; border: 3px solid #ffd700; border-radius: 10px; background: rgba(36, 0, 47, 0.85); color: #ffd700; cursor: pointer; transition: 0.2s; }
+.tab-ge:hover { background: rgba(138, 43, 226, 0.5); }
+.tab-ge.active { background: linear-gradient(90deg, #ffd700, #ffb700); color: #24002f; box-shadow: 0 0 22px rgba(255, 215, 0, 0.7); }
+
+.tabs { position: relative; z-index: 2; display: flex; justify-content: center; gap: 6px; margin: 8px auto 16px; max-width: 1100px; flex-wrap: wrap; }
+.tab { flex: 1 1 120px; padding: 9px 11px; font-size: clamp(11px, 1.25vw, 13px); font-weight: bold; border: 2px solid #8a2be2; border-radius: 8px; background: rgba(36, 0, 47, 0.8); color: #fff; cursor: pointer; transition: 0.2s; }
 .tab:hover { background: rgba(138, 43, 226, 0.4); }
-.tab.active {
-  background: linear-gradient(90deg, #8a2be2, #6a1b9a);
-  border-color: #ffd700; color: #ffd700;
-  box-shadow: 0 0 18px rgba(255, 215, 0, 0.4);
-}
+.tab.active { background: linear-gradient(90deg, #8a2be2, #6a1b9a); border-color: #ffd700; color: #ffd700; box-shadow: 0 0 16px rgba(255, 215, 0, 0.4); }
 
-/* ==== Main ==== */
 main { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; padding-bottom: 20px; }
-.tab-panel { display: none; }
-.tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn 0.25s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-.two-col {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 16px; align-items: start;
-}
-@media (max-width: 1000px) {
-  .two-col { grid-template-columns: 1fr; }
-}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 1000px) { .two-col { grid-template-columns: 1fr; } }
 
-.col {
-  background: rgba(36, 0, 47, 0.93);
-  border: 3px solid #8a2be2; border-radius: 14px;
-  padding: 16px;
-  box-shadow: 0 0 30px rgba(138, 43, 226, 0.5);
-  backdrop-filter: blur(6px);
-}
-.col h2 {
-  color: #ffd700;
-  font-size: clamp(14px, 1.6vw, 16px);
-  margin-bottom: 12px;
-  border-bottom: 2px solid #8a2be2;
-  padding-bottom: 8px;
-  display: flex; align-items: center; gap: 8px;
-}
-.col h2 .badge-title {
-  font-size: 11px; background: #ffd700; color: #24002f;
-  padding: 2px 8px; border-radius: 10px; font-weight: bold;
-}
+.col { background: rgba(36, 0, 47, 0.93); border: 3px solid #8a2be2; border-radius: 14px; padding: 14px; box-shadow: 0 0 26px rgba(138, 43, 226, 0.5); }
+.col h2 { color: #ffd700; font-size: clamp(13px, 1.5vw, 15px); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid #8a2be2; display: flex; align-items: center; gap: 8px; }
+.badge-title { font-size: 10px; background: #ffd700; color: #24002f; padding: 2px 8px; border-radius: 10px; font-weight: bold; }
 
-.subtitle {
-  background: linear-gradient(90deg, #0066ff, #0044cc);
-  color: #000; font-weight: bold;
-  font-size: clamp(12px, 1.4vw, 14px);
-  text-align: center; padding: 8px;
-  border-radius: 6px; border: 2px solid #fff;
-  letter-spacing: 1px; margin-bottom: 12px;
-}
-.hint {
-  font-size: 13px; color: #ccc; margin-bottom: 10px; line-height: 1.5;
-}
-input[type="text"] {
-  width: 100%; padding: 10px;
-  font-size: clamp(15px, 1.8vw, 18px); font-family: Arial, sans-serif;
-  border: 3px solid #8a2be2; border-radius: 8px;
-  background: #0b0b0b; color: #fff;
-  text-align: center; font-weight: bold;
-  margin-bottom: 8px; transition: all 0.2s;
-}
-input[type="text"]:focus {
-  outline: none; border-color: #ffd700;
-  box-shadow: 0 0 14px rgba(255, 215, 0, 0.5);
-}
-input[type="text"]:disabled { opacity: 0.5; cursor: not-allowed; }
+.subtitle { background: linear-gradient(90deg, #0066ff, #0044cc); color: #000; font-weight: bold; font-size: clamp(11px, 1.3vw, 13px); text-align: center; padding: 7px; border-radius: 6px; border: 2px solid #fff; margin-bottom: 10px; }
+.hint { font-size: 12px; color: #ccc; margin-bottom: 8px; line-height: 1.5; }
 
-.btn-row { display: grid; gap: 7px; margin-bottom: 12px; }
-.btn {
-  padding: 10px 14px;
-  font-size: clamp(12px, 1.4vw, 14px); font-weight: bold;
-  font-family: Arial, sans-serif;
-  border: 2px solid #000; border-radius: 8px;
-  cursor: pointer; color: #000; transition: all 0.15s;
-}
-.btn:hover  { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
-.btn:active { transform: translateY(0); }
-.btn-green  { background: linear-gradient(90deg, #22c55e, #16a34a); }
+input[type="text"] { width: 100%; padding: 9px; font-size: clamp(14px, 1.6vw, 16px); font-family: Arial; border: 3px solid #8a2be2; border-radius: 8px; background: #0b0b0b; color: #fff; text-align: center; font-weight: bold; margin-bottom: 8px; }
+input[type="text"]:focus { outline: none; border-color: #ffd700; box-shadow: 0 0 12px rgba(255, 215, 0, 0.5); }
+input[type="text"]:disabled { opacity: 0.5; }
+
+.btn-row { display: grid; gap: 6px; margin-bottom: 10px; }
+.btn { padding: 9px 13px; font-size: clamp(11px, 1.3vw, 13px); font-weight: bold; border: 2px solid #000; border-radius: 8px; cursor: pointer; color: #000; transition: 0.15s; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.4); }
+.btn-green { background: linear-gradient(90deg, #22c55e, #16a34a); }
 .btn-yellow { background: linear-gradient(90deg, #ffd700, #ffb700); }
-.btn-red    { background: linear-gradient(90deg, #ef4444, #dc2626); color: #fff; }
-.btn-blue   { background: linear-gradient(90deg, #60a5fa, #3b82f6); }
+.btn-blue { background: linear-gradient(90deg, #60a5fa, #3b82f6); }
 .btn-purple { background: linear-gradient(90deg, #a855f7, #7e22ce); color: #fff; }
+.btn-red { background: linear-gradient(90deg, #ef4444, #dc2626); color: #fff; }
 
-.output-box {
-  min-height: 60px; padding: 12px;
-  background: linear-gradient(135deg, #16a34a, #15803d);
-  color: #000; border-radius: 8px; border: 2px solid #000;
-  font-size: clamp(12px, 1.4vw, 14px);
-  font-weight: bold; line-height: 1.6;
-  font-family: Consolas, "Courier New", monospace;
-  white-space: pre-wrap;
-}
-.output-box.error {
-  background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff;
-}
-.output-box.info {
-  background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff;
-}
+.output-box { min-height: 50px; padding: 10px; background: linear-gradient(135deg, #16a34a, #15803d); color: #000; border-radius: 8px; border: 2px solid #000; font-size: clamp(11px, 1.3vw, 13px); font-weight: bold; line-height: 1.55; font-family: Consolas, monospace; white-space: pre-wrap; }
+.output-box.error { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+.output-box.info { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; }
 
-.ladder-log {
-  max-height: 280px; overflow-y: auto;
-  background: #0b0b0b;
-  border: 2px solid #8a2be2; border-radius: 8px;
-  padding: 10px; margin-top: 8px;
-  font-family: Consolas, monospace; font-size: 13px;
-}
-.ladder-log::-webkit-scrollbar { width: 8px; }
-.ladder-log::-webkit-scrollbar-thumb { background: #8a2be2; border-radius: 4px; }
+.result-box { background: rgba(255,255,255,0.1); border: 2px solid #ffd700; border-radius: 8px; padding: 10px; margin-top: 6px; font-family: Consolas, monospace; font-size: clamp(12px, 1.4vw, 14px); line-height: 1.75; }
+.result-box strong { color: #ffd700; background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 6px; }
 
-.log-entry {
-  border-bottom: 1px dashed #444;
-  padding: 6px 0; animation: slideIn 0.25s ease;
-}
-@keyframes slideIn {
-  from { opacity: 0; transform: translateX(-8px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-.log-entry .log-input {
-  color: #ffd700; font-weight: bold; display: block; margin-bottom: 4px;
-}
-.log-entry .ladder { color: #22c55e; padding-left: 12px; }
-.log-entry .ladder div { padding: 1px 0; }
+.log { max-height: 260px; overflow-y: auto; background: #0b0b0b; border: 2px solid #8a2be2; border-radius: 8px; padding: 9px; margin-top: 6px; font-family: Consolas, monospace; font-size: 12px; }
+.log::-webkit-scrollbar { width: 8px; }
+.log::-webkit-scrollbar-thumb { background: #8a2be2; border-radius: 4px; }
+.log-entry { border-bottom: 1px dashed #444; padding: 5px 0; }
+.log-entry .prompt { color: #ffd700; font-weight: bold; }
+.log-entry .ok { color: #22c55e; }
+.log-entry .err { color: #ef4444; }
 
-.result-box {
-  background: rgba(255,255,255,0.1);
-  border: 2px solid #ffd700; border-radius: 8px;
-  padding: 12px; margin-top: 8px;
-  font-family: Consolas, monospace;
-  font-size: clamp(13px, 1.5vw, 15px); line-height: 1.8;
-}
-.result-box strong {
-  color: #ffd700; background: rgba(0,0,0,0.3);
-  padding: 2px 8px; border-radius: 6px;
-}
-
-/* ====== CODE COLUMN ====== */
-.code-window {
-  background: #0b0b0b;
-  border: 2px solid #8a2be2; border-radius: 10px;
-  overflow: hidden;
-}
-.code-titlebar {
-  display: flex; align-items: center; gap: 10px;
-  padding: 8px 12px;
-  background: linear-gradient(90deg, #3b0a57, #6a1b9a, #3b0a57);
-  border-bottom: 2px solid #8a2be2;
-}
+.code-window { background: #0b0b0b; border: 2px solid #8a2be2; border-radius: 10px; overflow: hidden; }
+.code-titlebar { display: flex; align-items: center; gap: 8px; padding: 7px 11px; background: linear-gradient(90deg, #3b0a57, #6a1b9a, #3b0a57); border-bottom: 2px solid #8a2be2; }
 .dots { display: flex; gap: 5px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; }
-.dot.red    { background: #ff5f56; }
-.dot.yellow { background: #ffbd2e; }
-.dot.green  { background: #27c93f; }
-.filename {
-  flex: 1; text-align: center;
-  color: #ffd700; font-size: 12px; font-weight: bold;
-  font-family: Consolas, monospace;
-  word-break: break-all;
-}
-.copy-btn {
-  padding: 6px 14px; font-size: 12px; font-weight: bold;
-  font-family: Arial, sans-serif;
-  background: #ffd700; color: #24002f;
-  border: 2px solid #000; border-radius: 6px;
-  cursor: pointer; transition: all 0.15s;
-  white-space: nowrap;
-}
+.dot.red { background: #ff5f56; } .dot.yellow { background: #ffbd2e; } .dot.green { background: #27c93f; }
+.filename { flex: 1; text-align: center; color: #ffd700; font-size: 11px; font-weight: bold; font-family: Consolas, monospace; }
+.copy-btn { padding: 5px 11px; font-size: 11px; font-weight: bold; background: #ffd700; color: #24002f; border: 2px solid #000; border-radius: 5px; cursor: pointer; transition: 0.15s; white-space: nowrap; }
 .copy-btn:hover { background: #fff; }
-.copy-btn.copied {
-  background: #22c55e; color: #fff;
-}
+.copy-btn.copied { background: #22c55e; color: #fff; }
 
-.code-pre {
-  margin: 0; padding: 14px;
-  max-height: 560px; overflow: auto;
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 13px; line-height: 1.55;
-  color: #e8e8e8; white-space: pre;
-  background: #0b0b0b; tab-size: 4;
-  user-select: text;
-  -webkit-user-select: text;
-}
+.code-pre { margin: 0; padding: 12px; max-height: 540px; overflow: auto; font-family: Consolas, "Courier New", monospace; font-size: 12.5px; line-height: 1.55; color: #e8e8e8; white-space: pre; background: #0b0b0b; tab-size: 4; user-select: text; -webkit-user-select: text; }
 .code-pre::-webkit-scrollbar { width: 9px; height: 9px; }
-.code-pre::-webkit-scrollbar-track { background: #1a1a1a; }
 .code-pre::-webkit-scrollbar-thumb { background: #8a2be2; border-radius: 5px; }
-
-/* Syntax highlight */
-.kw  { color: #ff79c6; font-weight: bold; }
+.kw { color: #ff79c6; font-weight: bold; }
 .str { color: #f1fa8c; }
 .cmt { color: #6272a4; font-style: italic; }
 .num { color: #bd93f9; }
 
-/* ==== Task 1 ==== */
 .expr-list { list-style: none; padding: 0; }
-.expr-list li {
-  background: rgba(255,255,255,0.06);
-  border-left: 4px solid #ffd700;
-  padding: 8px 12px; margin-bottom: 6px;
-  border-radius: 4px;
-  font-family: Consolas, monospace;
-  font-size: clamp(12px, 1.3vw, 13px);
-  word-break: break-all;
-}
+.expr-list li { background: rgba(255,255,255,0.06); border-left: 4px solid #ffd700; padding: 7px 11px; margin-bottom: 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: clamp(11px, 1.25vw, 13px); word-break: break-all; }
 .expr-list li .num-label { color: #ffd700; font-weight: bold; margin-right: 8px; }
 
-/* ==== Zoom modal ==== */
-.zoom-modal {
-  display: none; position: fixed; inset: 0;
-  background: rgba(0, 0, 0, 0.94); z-index: 1000;
-  justify-content: center; align-items: center;
-  padding: 20px; backdrop-filter: blur(10px); cursor: zoom-out;
-}
-.zoom-modal.show { display: flex; }
-.zoom-modal img {
-  max-width: 96vw; max-height: 88vh; object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 0 40px rgba(138, 43, 226, 0.8);
-  cursor: default;
-}
-.close-zoom {
-  position: absolute; top: 14px; right: 18px;
-  width: 44px; height: 44px; font-size: 28px; font-weight: bold;
-  background: #ffd700; color: #24002f;
-  border: none; border-radius: 50%; cursor: pointer; line-height: 1;
-}
-.close-zoom:hover { background: #fff; }
+table.answers { width: 100%; border-collapse: collapse; font-size: clamp(10px, 1.2vw, 12px); margin-top: 6px; }
+table.answers th, table.answers td { border: 1px solid #8a2be2; padding: 6px; text-align: left; vertical-align: top; }
+table.answers th { background: #3b0a57; color: #ffd700; font-weight: bold; }
+table.answers td { background: rgba(255,255,255,0.04); }
+table.answers td code { background: rgba(255,215,0,0.15); padding: 1px 5px; border-radius: 4px; color: #ffd700; font-family: Consolas, monospace; }
+.ok-cell { color: #22c55e; font-weight: bold; text-align: center; }
+.no-cell { color: #ef4444; font-weight: bold; text-align: center; }
 
-/* ==== Mobile ==== */
+.flights-menu { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+.flights-menu button { flex: 1 1 auto; padding: 8px 10px; font-size: 11px; font-weight: bold; border: 2px solid #000; border-radius: 7px; cursor: pointer; background: linear-gradient(90deg, #22c55e, #16a34a); color: #000; }
+.flights-menu button.exit { background: linear-gradient(90deg, #ef4444, #dc2626); color: #fff; }
+.flights-menu button:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,0.4); }
+
+.flights-form { background: rgba(0,0,0,0.4); border: 2px dashed #ffd700; border-radius: 8px; padding: 10px; margin: 7px 0; }
+.flights-form label { display: block; font-size: 11px; color: #ffd700; margin: 5px 0 3px; font-weight: bold; }
+.flights-form input { margin-bottom: 6px; font-size: 13px; padding: 7px; }
+.flights-form .actions { display: flex; gap: 6px; margin-top: 6px; }
+.flights-form .actions button { flex: 1; padding: 7px; font-size: 12px; font-weight: bold; border: 2px solid #000; border-radius: 6px; cursor: pointer; }
+.flights-form .actions .ok { background: #22c55e; color: #000; }
+.flights-form .actions .cancel { background: #9ca3af; color: #000; }
+
+.zoom-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 1000; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(10px); cursor: zoom-out; }
+.zoom-modal.show { display: flex; }
+.zoom-modal img { max-width: 96vw; max-height: 88vh; object-fit: contain; border-radius: 8px; box-shadow: 0 0 40px rgba(138, 43, 226, 0.8); cursor: default; }
+.close-zoom { position: absolute; top: 14px; right: 18px; width: 42px; height: 42px; font-size: 26px; font-weight: bold; background: #ffd700; color: #24002f; border: none; border-radius: 50%; cursor: pointer; line-height: 1; }
+
 @media (max-width: 900px) {
-  .bg-code3 {
-    position: static; display: block;
-    width: min(92vw, 560px);
-    margin: 22px auto 10px; opacity: 1;
-  }
-  .bg-ema  { width: 70px;  opacity: 0.55; }
-  .bg-code { width: 110px; opacity: 0.55; }
-  .bg-ikonidio { width: 60px; opacity: 0.7; }
+  .bg-code3 { position: static; display: block; width: min(92vw, 560px); margin: 20px auto 10px; opacity: 1; }
+  .bg-ema { width: 65px; opacity: 0.55; }
+  .bg-code { width: 100px; opacity: 0.55; }
+  .bg-ikonidio { width: 55px; opacity: 0.65; }
 }
 @media (max-width: 480px) {
-  body { padding: 8px; }
-  .bg-ema  { width: 55px;  opacity: 0.45; }
-  .bg-code { width: 90px;  opacity: 0.45; }
-  .bg-ikonidio { width: 50px; opacity: 0.6; }
-  .tab { padding: 8px 6px; font-size: 11px; flex: 1 1 100px; }
-  .code-pre { font-size: 11.5px; max-height: 420px; }
+  body { padding: 7px; }
+  .bg-ema { width: 50px; opacity: 0.45; }
+  .bg-code { width: 80px; opacity: 0.45; }
+  .bg-ikonidio { width: 45px; opacity: 0.55; }
+  .tab { padding: 7px 5px; font-size: 10.5px; flex: 1 1 90px; }
+  .tab-ge { flex: 1 1 130px; padding: 9px; font-size: 11.5px; }
+  .code-pre { font-size: 11px; max-height: 420px; }
 }
 </style>
 </head>
 <body>
 
-<!-- Διακοσμητικές εικόνες -->
-<img class="bg-img bg-ema"      src="ema.ico"      alt="ΕΑΠ" onclick="zoomImage(this.src)" onerror="this.style.display='none'">
-<img class="bg-img bg-code"     src="code.ico"     alt="Tank" onclick="zoomImage(this.src)" onerror="this.style.display='none'">
+<img class="bg-img bg-ema" src="ema.ico" alt="ΕΑΠ" onclick="zoomImage(this.src)" onerror="this.style.display='none'">
+<img class="bg-img bg-code" src="code.ico" alt="Tank" onclick="zoomImage(this.src)" onerror="this.style.display='none'">
 <img class="bg-img bg-ikonidio" src="ikonidio.ico" alt="Logo" onclick="zoomImage(this.src)" onerror="this.style.display='none'">
 
 <header class="brand-header">
-  <h1>Γραπτή Εργασία 1</h1>
-  <p>ΠΛΗΠΡΟ · ΗΛΕ 57 · 2026-2027</p>
-  <p class="meta">ΠΑΝΑΓΙΩΤΗΣ ΓΚΑΡΑΣ · Προθεσμία: 04/11/2026</p>
+  <h1>ΠΛΗΠΡΟ – Γραπτές Εργασίες &amp; Ασκήσεις</h1>
+  <p>ΗΛΕ 57 · 2026-2027 · ΠΑΝΑΓΙΩΤΗΣ ΓΚΑΡΑΣ</p>
 </header>
 
-<nav class="tabs">
-  <button class="tab active" data-tab="task1">📐 ΥΠΟΕΡΓΑΣΙΑ 1</button>
-  <button class="tab" data-tab="task2">🪜 ΥΠΟΕΡΓΑΣΙΑ 2</button>
-  <button class="tab" data-tab="task3a">🔢 ΥΠΟΕΡΓΑΣΙΑ 3A</button>
-  <button class="tab" data-tab="task3b">🔍 ΥΠΟΕΡΓΑΣΙΑ 3B</button>
+<nav class="ge-tabs">
+  <button class="tab-ge active" data-ge="ge1">1η Γραπτή (GE1)</button>
+  <button class="tab-ge" data-ge="ge2">2η Γραπτή (GE2)</button>
+  <button class="tab-ge" data-ge="ask">Προτεινόμενες Ασκήσεις</button>
+</nav>
+
+<nav class="tabs" id="subGE1">
+  <button class="tab active" data-tab="t1_1">ΥΠ1 – Εκφράσεις</button>
+  <button class="tab" data-tab="t1_2">ΥΠ2 – Σκάλα</button>
+  <button class="tab" data-tab="t1_3a">ΥΠ3A – Άθροισμα</button>
+  <button class="tab" data-tab="t1_3b">ΥΠ3B – Αναζήτηση</button>
+</nav>
+
+<nav class="tabs" id="subGE2" style="display:none">
+  <button class="tab active" data-tab="t2_1">ΥΠ1 – Ταινίες</button>
+  <button class="tab" data-tab="t2_2">ΥΠ2 – Φίλιοι</button>
+  <button class="tab" data-tab="t2_3">ΥΠ3 – Πτήσεις</button>
+</nav>
+
+<nav class="tabs" id="subASK" style="display:none">
+  <button class="tab active" data-tab="ask1">1. Τράπουλα</button>
+  <button class="tab" data-tab="ask2">2. Αμυντική είσοδος</button>
+  <button class="tab" data-tab="ask3">3. Tokenization</button>
+  <button class="tab" data-tab="ask4">4. Αναγράμματα</button>
 </nav>
 
 <main>
 
-  <!-- ============ ΥΠΟΕΡΓΑΣΙΑ 1 ============ -->
-  <section id="task1" class="tab-panel active">
-    <div class="two-col">
-      <div class="col">
-        <h2>📐 Εκφράσεις <span class="badge-title">Ζητούμενα</span></h2>
-        <div class="subtitle">ΥΠΟΕΡΓΑΣΙΑ 1 - Εκφράσεις &amp; Τελεστές</div>
-        <div class="hint">Οι απαντήσεις στα κίτρινα κελιά της εργασίας:</div>
-        <h3 style="color:#ffd700;margin:10px 0 8px;font-size:14px;">Μέρος Α - Συνθήκες</h3>
-        <ul class="expr-list">
-          <li><span class="num-label">(α)</span>age >= 18 and age <= 27</li>
-          <li><span class="num-label">(β)</span>parking_place % 5 == 0 and parking_place % 6 != 0</li>
-          <li><span class="num-label">(γ)</span>weight % 50 == 0 and weight <= 5000</li>
-          <li><span class="num-label">(δ)</span>final_price = price - price * 15/100 + (price - price * 15/100) * 24/100</li>
-          <li><span class="num-label">(ε)</span>temp &lt; 19.5 or temp &gt; 27.5</li>
-        </ul>
-        <h3 style="color:#ffd700;margin:14px 0 8px;font-size:14px;">Μέρος Β - Αριθμητικές</h3>
-        <ul class="expr-list">
-          <li><span class="num-label">(α)</span>3 * x ** 2 + 4 * y // 2 - z % 3</li>
-          <li><span class="num-label">(β)</span>(a + b) * (c - d) / (e ** 2 + f * g)</li>
-          <li><span class="num-label">(γ)</span>(x // y % z) ** (a + b)</li>
-        </ul>
-      </div>
-      <div class="col">
-        <h2>🐍 Κώδικας Python <span class="badge-title">Αντίγραψε</span></h2>
-        <div class="code-window">
-          <div class="code-titlebar">
-            <div class="dots">
-              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            </div>
-            <div class="filename">ΥΠΟΕΡΓΑΣΙΑ_1.py</div>
-            <button class="copy-btn" onclick="copyCode('py_task1', this)">📋 Αντιγραφή</button>
-          </div>
-          <pre class="code-pre"><code id="code_task1"></code></pre>
+<!-- ============ GE1: TASK 1 ============ -->
+<section id="t1_1" class="panel active">
+  <div class="two-col">
+    <div class="col">
+      <h2>📐 Εκφράσεις <span class="badge-title">Απαντήσεις</span></h2>
+      <div class="subtitle">ΥΠΟΕΡΓΑΣΙΑ 1 – Εκφράσεις &amp; Τελεστές</div>
+      <h3 style="color:#ffd700;font-size:13px;margin:8px 0 6px;">Μέρος Α – Συνθήκες</h3>
+      <ul class="expr-list">
+        <li><span class="num-label">(α)</span>age >= 18 and age <= 27</li>
+        <li><span class="num-label">(β)</span>parking_place % 5 == 0 and parking_place % 6 != 0</li>
+        <li><span class="num-label">(γ)</span>weight % 50 == 0 and weight <= 5000</li>
+        <li><span class="num-label">(δ)</span>final_price = price - price * 15/100 + (price - price * 15/100) * 24/100</li>
+        <li><span class="num-label">(ε)</span>temp &lt; 19.5 or temp &gt; 27.5</li>
+      </ul>
+      <h3 style="color:#ffd700;font-size:13px;margin:12px 0 6px;">Μέρος Β – Αριθμητικές</h3>
+      <ul class="expr-list">
+        <li><span class="num-label">(α)</span>3 * x ** 2 + 4 * y // 2 - z % 3</li>
+        <li><span class="num-label">(β)</span>(a + b) * (c - d) / (e ** 2 + f * g)</li>
+        <li><span class="num-label">(γ)</span>(x // y % z) ** (a + b)</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>🐍 Κώδικας Python <span class="badge-title">Αντιγραφή</span></h2>
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="filename">ΥΠΟΕΡΓΑΣΙΑ_1.py</div>
+          <button class="copy-btn" onclick="copyCode('py_task1', this)">📋 Αντιγραφή</button>
         </div>
+        <pre class="code-pre"><code id="py_task1"></code></pre>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ ΥΠΟΕΡΓΑΣΙΑ 2 ============ -->
-  <section id="task2" class="tab-panel">
-    <div class="two-col">
-      <div class="col">
-        <h2>🪜 Σκάλα Αριθμών <span class="badge-title">Εκτέλεση</span></h2>
-        <div class="subtitle">ΣΚΑΛΑ ΑΡΙΘΜΩΝ</div>
-        <div class="hint">Δώστε αριθμό 1-9 για να δείτε τη σκάλα, ή 0 για έξοδο.</div>
-        <input type="text" id="ladderInput" placeholder="1-9 ή 0" maxlength="2" inputmode="numeric" autocomplete="off">
-        <div class="btn-row">
-          <button class="btn btn-green" onclick="runLadder()">▶ Υποβολή</button>
-          <button class="btn btn-yellow" onclick="resetLadder()">🔄 Επανεκκίνηση</button>
-        </div>
-        <div id="ladderOutput"></div>
-        <div class="ladder-log" id="ladderLog"></div>
+<!-- ============ GE1: TASK 2 ============ -->
+<section id="t1_2" class="panel">
+  <div class="two-col">
+    <div class="col">
+      <h2>🪜 Σκάλα Αριθμών <span class="badge-title">Interactive</span></h2>
+      <div class="subtitle">ΣΚΑΛΑ ΑΡΙΘΜΩΝ</div>
+      <div class="hint">Δώσε 1-9 για σκάλα, 0 για έξοδο.</div>
+      <input type="text" id="ladderInput" placeholder="1-9 ή 0" maxlength="2" inputmode="numeric">
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="runLadder()">▶ Υποβολή</button>
+        <button class="btn btn-yellow" onclick="resetLadder()">🔄 Επανεκκίνηση</button>
       </div>
-      <div class="col">
-        <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
-        <div class="code-window">
-          <div class="code-titlebar">
-            <div class="dots">
-              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            </div>
-            <div class="filename">ΥΠΟΕΡΓΑΣΙΑ 2 (ΣΚΑΛΑ ΑΡΙΘΜΩΝ).py</div>
-            <button class="copy-btn" onclick="copyCode('py_task2', this)">📋 Αντιγραφή</button>
-          </div>
-          <pre class="code-pre"><code id="code_task2"></code></pre>
+      <div id="ladderOut" class="output-box">Έτοιμο...</div>
+      <div id="ladderLog" class="log"></div>
+    </div>
+    <div class="col">
+      <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="filename">ΥΠΟΕΡΓΑΣΙΑ 2 (ΣΚΑΛΑ ΑΡΙΘΜΩΝ).py</div>
+          <button class="copy-btn" onclick="copyCode('py_task2', this)">📋 Αντιγραφή</button>
         </div>
+        <pre class="code-pre"><code id="py_task2"></code></pre>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ ΥΠΟΕΡΓΑΣΙΑ 3A ============ -->
-  <section id="task3a" class="tab-panel">
-    <div class="two-col">
-      <div class="col">
-        <h2>🔢 Άθροισμα Ψηφίων <span class="badge-title">Εκτέλεση</span></h2>
-        <div class="subtitle">Άθροισμα Ψηφίων &amp; Μεγαλύτερο Ψηφίο</div>
-        <div class="hint">Δώστε ακέραιο n από 10 έως 100000.</div>
-        <input type="text" id="dsInput" placeholder="π.χ. 1500" maxlength="6" inputmode="numeric" autocomplete="off">
-        <div class="btn-row">
-          <button class="btn btn-blue" onclick="runDigitSum()">▶ Υπολογισμός</button>
+<!-- ============ GE1: TASK 3A ============ -->
+<section id="t1_3a" class="panel">
+  <div class="two-col">
+    <div class="col">
+      <h2>🔢 Άθροισμα Ψηφίων <span class="badge-title">Interactive</span></h2>
+      <div class="subtitle">Άθροισμα &amp; Μεγαλύτερο Ψηφίο</div>
+      <div class="hint">n από 10 έως 100000.</div>
+      <input type="text" id="dsInput" placeholder="π.χ. 1500" maxlength="6" inputmode="numeric">
+      <div class="btn-row"><button class="btn btn-blue" onclick="runDigitSum()">▶ Υπολογισμός</button></div>
+      <div id="dsOut" class="output-box">Αποτελέσματα...</div>
+    </div>
+    <div class="col">
+      <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="filename">ΥΠΟΕΡΓΑΣΙΑ 3A(Άθροισμα Ψηφίων).py</div>
+          <button class="copy-btn" onclick="copyCode('py_task3a', this)">📋 Αντιγραφή</button>
         </div>
-        <div id="dsOutput" class="output-box">Αποτελέσματα θα εμφανιστούν εδώ...</div>
-      </div>
-      <div class="col">
-        <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
-        <div class="code-window">
-          <div class="code-titlebar">
-            <div class="dots">
-              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            </div>
-            <div class="filename">ΥΠΟΕΡΓΑΣΙΑ 3A(Άθροισμα Ψηφίων).py</div>
-            <button class="copy-btn" onclick="copyCode('py_task3a', this)">📋 Αντιγραφή</button>
-          </div>
-          <pre class="code-pre"><code id="code_task3a"></code></pre>
-        </div>
+        <pre class="code-pre"><code id="py_task3a"></code></pre>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ ΥΠΟΕΡΓΑΣΙΑ 3B ============ -->
-  <section id="task3b" class="tab-panel">
-    <div class="two-col">
-      <div class="col">
-        <h2>🔍 Αναζήτηση <span class="badge-title">Εκτέλεση</span></h2>
-        <div class="subtitle">Αναζήτηση στο [10, 100000]</div>
-        <div class="hint">Βρες όλους τους αριθμούς στο διάστημα 10-100000 με άθροισμα ψηφίων = 20.</div>
-        <div class="btn-row">
-          <button class="btn btn-purple" onclick="runSearch()">▶ Εκτέλεση</button>
+<!-- ============ GE1: TASK 3B ============ -->
+<section id="t1_3b" class="panel">
+  <div class="two-col">
+    <div class="col">
+      <h2>🔍 Αναζήτηση <span class="badge-title">Interactive</span></h2>
+      <div class="subtitle">Αναζήτηση στο [10, 100000]</div>
+      <div class="hint">Άθροισμα ψηφίων = 20.</div>
+      <div class="btn-row"><button class="btn btn-purple" onclick="runSearch()">▶ Εκτέλεση</button></div>
+      <div id="searchOut" class="output-box">Πάτα Εκτέλεση...</div>
+    </div>
+    <div class="col">
+      <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="filename">ΥΠΟΕΡΓΑΣΙΑ 3Β.py</div>
+          <button class="copy-btn" onclick="copyCode('py_task3b', this)">📋 Αντιγραφή</button>
         </div>
-        <div id="searchOutput" class="output-box">Πάτα «Εκτέλεση» για να ξεκινήσει η αναζήτηση...</div>
-      </div>
-      <div class="col">
-        <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
-        <div class="code-window">
-          <div class="code-titlebar">
-            <div class="dots">
-              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            </div>
-            <div class="filename">ΥΠΟΕΡΓΑΣΙΑ 3Β.py</div>
-            <button class="copy-btn" onclick="copyCode('py_task3b', this)">📋 Αντιγραφή</button>
-          </div>
-          <pre class="code-pre"><code id="code_task3b"></code></pre>
-        </div>
+        <pre class="code-pre"><code id="py_task3b"></code></pre>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- ============ GE2: TASK 1 ============ -->
+<section id="t2_1" class="panel">
+  <div class="two-col">
+    <div class="col">
+      <h2>🎬 Ταινίες <span class="badge-title">Απαντήσεις</span></h2>
+      <div class="subtitle">ΥΠΟΕΡΓΑΣΙΑ 1 – Συμβολοσειρές &amp; Σύνολα</div>
+      <div class="hint">movie = "Inception | 2010 | ChristopherNolan"</div>
+      <h3 style="color:#ffd700;font-size:13px;margin:8px 0 6px;">Α) Εκφράσεις</h3>
+      <table class="answers">
+        <tr><th>#</th><th>Αποτέλεσμα</th><th>Έκφραση</th></tr>
+        <tr><td>1</td><td>Inception</td><td><code>movie.split(" | ")[0]</code></td></tr>
+        <tr><td>2</td><td>Inception - 2010 - Christopher Nolan</td><td><code>movie.replace(" | "," - ").replace("ChristopherNolan","Christopher Nolan")</code></td></tr>
+        <tr><td>3</td><td>2010</td><td><code>movie.split(" | ")[1]</code></td></tr>
+        <tr><td>4</td><td>Nolan</td><td><code>movie.split(" | ")[2][11:]</code></td></tr>
+        <tr><td>5</td><td>naloNrehpotsirhC | 0102 | noitpecnI</td><td><code>movie[::-1]</code></td></tr>
+        <tr><td>6</td><td>Christopher Nolan</td><td><code>movie.split(" | ")[2][:11] + " " + movie.split(" | ")[2][11:]</code></td></tr>
+        <tr><td>7</td><td>Icpin|21 hitpeoa</td><td><code>movie[0:17:2] + movie[20:30:2] + movie[31:34:2]</code></td></tr>
+        <tr><td>8</td><td>Nln</td><td><code>movie[30:35:2]</code></td></tr>
+      </table>
+      <h3 style="color:#ffd700;font-size:13px;margin:12px 0 6px;">Β) Σύνολα</h3>
+      <table class="answers">
+        <tr><th>#</th><th>Ζητούμενο</th><th>Έκφραση</th></tr>
+        <tr><td>1</td><td>Δράση + βραβευμένες</td><td><code>action &amp; awarded</code></td></tr>
+        <tr><td>2</td><td>Δράση XOR κωμωδία</td><td><code>action ^ comedy</code></td></tr>
+        <tr><td>3</td><td>Βραβευμένες − δράση</td><td><code>awarded - action</code></td></tr>
+        <tr><td>4</td><td>Ακριβώς μία κατηγορία</td><td><code>(action - comedy - drama) | (comedy - action - drama) | (drama - action - comedy)</code></td></tr>
+      </table>
+      <div style="margin-top:10px;">
+        <button class="btn btn-yellow" onclick="runGe2Task1()">▶ Εκτέλεση όλων</button>
+      </div>
+      <div id="ge2t1Out" class="output-box" style="margin-top:8px;">Πάτα Εκτέλεση...</div>
+    </div>
+    <div class="col">
+      <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="filename">ΥΠΟΕΡΓΑΣΙΑ_1_ΤΑΙΝΙΕΣ.py</div>
+          <button class="copy-btn" onclick="copyCode('py_ge2t1', this)">📋 Αντιγραφή</button>
+        </div>
+        <pre class="code-pre"><code id="py_ge2t1"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GE2: TASK 2 ============ -->
+<section id="t2_2" class="panel">
+  <div class="two-col">
+    <div class="col">
+      <h2>💑 Φίλιοι Αριθμοί <span class="badge-title">Απαντήσεις</span></h2>
+      <div class="subtitle">ΥΠΟΕΡΓΑΣΙΑ 2 – Δομές &amp; Φίλιοι</div>
+      <h3 style="color:#ffd700;font-size:13px;margin:8px 0 6px;">Α) Έλεγχος εκφράσεων</h3>
+      <table class="answers">
+        <tr><th>#</th><th>Εντολή</th><th>Εκτ.</th><th>Αποτέλεσμα/Σφάλμα</th></tr>
+        <tr><td>1</td><td>courses[0]=('CS102',5)</td><td class="ok-cell">NAI</td><td>Αντικαθιστά tuple</td></tr>
+        <tr><td>2</td><td>courses[0][1]=6</td><td class="no-cell">OXI</td><td>TypeError: tuple immut.</td></tr>
+        <tr><td>3</td><td>team[1].append('Zoe')</td><td class="ok-cell">NAI</td><td>Λίστα mutable</td></tr>
+        <tr><td>4</td><td>team[1]=['Zoe']</td><td class="no-cell">OXI</td><td>TypeError: tuple immut.</td></tr>
+        <tr><td>5</td><td>team[1][0]='Annie'</td><td class="ok-cell">NAI</td><td>Αλλάζει string</td></tr>
+        <tr><td>6</td><td>grades['Nick'].append(7)</td><td class="ok-cell">NAI</td><td>Nick: [6,7]</td></tr>
+        <tr><td>7</td><td>cities['Athens'][0]=38.0</td><td class="no-cell">OXI</td><td>TypeError</td></tr>
+        <tr><td>8</td><td>cities['Athens']=(38.0,23.73)</td><td class="ok-cell">NAI</td><td>Αντικαθιστά</td></tr>
+        <tr><td>9</td><td>people[0]['year']=2002</td><td class="ok-cell">NAI</td><td>Dict mutable</td></tr>
+        <tr><td>10</td><td>rec[1]['id']=22222</td><td class="ok-cell">NAI</td><td>Dict mutable</td></tr>
+        <tr><td>11</td><td>rec[1]={}</td><td class="no-cell">OXI</td><td>TypeError</td></tr>
+        <tr><td>12</td><td>visited.add(('Volos',2025))</td><td class="ok-cell">NAI</td><td>Προστίθεται</td></tr>
+        <tr><td>13</td><td>visited.add(('Volos',2025))</td><td class="ok-cell">NAI</td><td>Ήδη υπάρχει</td></tr>
+        <tr><td>14</td><td>dist[['Patras','Athens']]=210</td><td class="no-cell">OXI</td><td>TypeError: unhashable</td></tr>
+        <tr><td>15</td><td>visited.add(('Volos',[2025]))</td><td class="no-cell">OXI</td><td>TypeError: unhashable</td></tr>
+      </table>
+      <h3 style="color:#ffd700;font-size:13px;margin:12px 0 6px;">Β) Interactive Φίλιοι</h3>
+      <input type="text" id="friendlyInput" placeholder="N (1-10000)" maxlength="5" inputmode="numeric">
+      <div class="btn-row"><button class="btn btn-green" onclick="runFriendly()">▶ Εκτέλεση</button></div>
+      <div id="friendlyOut" class="output-box">Αποτελέσματα...</div>
+    </div>
+    <div class="col">
+      <h2>🐍 Κώδικας Python <span class="badge-title">2 εκδόσεις</span></h2>
+      <div class="code-window" style="margin-bottom:10px;">
+        <div class="code-titlebar">
+          <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="filename">2b_code_functions.py</div>
+          <button class="copy-btn" onclick="copyCode('py_ge2t2f', this)">📋</button>
+        </div>
+        <pre class="code-pre" style="max-height:340px;"><code id="py_ge2t2f"></code></pre>
+      </div>
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="filename">2b_code_nofunctions.py</div>
+          <button class="copy-btn" onclick="copyCode('py_ge2t2n', this)">📋</button>
+        </div>
+        <pre class="code-pre" style="max-height:340px;"><code id="py_ge2t2n"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GE2: TASK 3 ============ -->
+<section id="t2_3" class="panel">
+  <div class="two-col">
+    <div class="col">
+      <h2>✈️ Αποσκευές Πτήσεων <span class="badge-title">Interactive</span></h2>
+      <div class="subtitle">Καταγραφή Αποσκευών Επιβατών</div>
+      <div class="hint">Πάτα επιλογή για ενέργεια. Το «Έξοδος» δείχνει σύνολο χρεώσεων.</div>
+      <div class="flights-menu">
+        <button onclick="fShow()">1. Εμφάνιση</button>
+        <button onclick="fCheckInForm()">2. Check-in</button>
+        <button onclick="fMoveForm()">3. Μεταφορά</button>
+        <button onclick="fStats()">4. Στατιστικά</button>
+        <button class="exit" onclick="fExit()">0. Έξοδος</button>
+      </div>
+      <div id="fForm"></div>
+      <div id="fLog" class="log"></div>
+      <div id="fFees" class="output-box info" style="margin-top:7px;display:none;"></div>
+    </div>
+    <div class="col">
+      <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="filename">3_code.py</div>
+          <button class="copy-btn" onclick="copyCode('py_ge2t3', this)">📋 Αντιγραφή</button>
+        </div>
+        <pre class="code-pre"><code id="py_ge2t3"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASK 1: DECK ============ -->
+<section id="ask1" class="panel">
+  <div class="two-col">
+    <div class="col">
+      <h2>🃏 Χειρισμός Τράπουλας <span class="badge-title">Interactive</span></h2>
+      <div class="subtitle">Λίστες &amp; Συναρτήσεις</div>
+      <div class="hint">Δημιουργία τράπουλας, ανακάτεμα, μοίρασμα.</div>
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="deckCreate()">🃏 Δημιουργία</button>
+        <button class="btn btn-blue" onclick="deckShuffle()">🔀 Ανακάτεμα</button>
+        <button class="btn btn-yellow" onclick="deckDeal()">🎴 Μοίρασμα 5</button>
+      </div>
+      <div id="deckOut" class="output-box">Πάτα Δημιουργία...</div>
+    </div>
+    <div class="col">
+      <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="filename">askisi_trapoula.py</div>
+          <button class="copy-btn" onclick="copyCode('py_ask1', this)">📋 Αντιγραφή</button>
+        </div>
+        <pre class="code-pre"><code id="py_ask1"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASK 2: DEFENSIVE INT ============ -->
+<section id="ask2" class="panel">
+  <div class="two-col">
+    <div class="col">
+      <h2>🛡️ Αμυντικός Έλεγχος Εισόδου <span class="badge-title">Interactive</span></h2>
+      <div class="subtitle">Συνάρτηση read_int()</div>
+      <div class="hint">Δοκίμασε την αμυντική είσοδο.</div>
+      <input type="text" id="defInput" placeholder="π.χ. 5 ή abc" maxlength="10">
+      <div class="btn-row"><button class="btn btn-green" onclick="runDefensive()">▶ Έλεγχος</button></div>
+      <div id="defOut" class="output-box">Πάτα Έλεγχος...</div>
+    </div>
+    <div class="col">
+      <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="filename">askisi_readint.py</div>
+          <button class="copy-btn" onclick="copyCode('py_ask2', this)">📋 Αντιγραφή</button>
+        </div>
+        <pre class="code-pre"><code id="py_ask2"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASK 3: TOKENIZATION ============ -->
+<section id="ask3" class="panel">
+  <div class="two-col">
+    <div class="col">
+      <h2>🔤 Tokenization <span class="badge-title">Interactive</span></h2>
+      <div class="subtitle">Συμβολοσειρά → Λίστα tokens</div>
+      <div class="hint">Δώσε αριθμητική έκφραση, π.χ. "12 + 3 * (4 - 5)".</div>
+      <input type="text" id="tokInput" placeholder="12 + 3 * (4 - 5.5)" value="12 + 3 * (4 - 5.5)">
+      <div class="btn-row"><button class="btn btn-blue" onclick="runTokenize()">▶ Tokenize</button></div>
+      <div id="tokOut" class="output-box">Αποτελέσματα...</div>
+    </div>
+    <div class="col">
+      <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="filename">askisi_tokenizer.py</div>
+          <button class="copy-btn" onclick="copyCode('py_ask3', this)">📋 Αντιγραφή</button>
+        </div>
+        <pre class="code-pre"><code id="py_ask3"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASK 4: ANAGRAMS ============ -->
+<section id="ask4" class="panel">
+  <div class="two-col">
+    <div class="col">
+      <h2>🔤 Αναγράμματα <span class="badge-title">Interactive</span></h2>
+      <div class="subtitle">Ομαδοποίηση με λεξικό</div>
+      <div class="hint">Δώσε λέξεις χωρισμένες με κόμμα.</div>
+      <input type="text" id="anaInput" value="listen, silent, enlist, cat, act, tac, dog">
+      <div class="btn-row"><button class="btn btn-purple" onclick="runAnagrams()">▶ Ομαδοποίηση</button></div>
+      <div id="anaOut" class="output-box">Αποτελέσματα...</div>
+    </div>
+    <div class="col">
+      <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="filename">askisi_anagrams.py</div>
+          <button class="copy-btn" onclick="copyCode('py_ask4', this)">📋 Αντιγραφή</button>
+        </div>
+        <pre class="code-pre"><code id="py_ask4"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
 
 </main>
 
-<!-- Η κάτω-αριστερή εικόνα (code3) -->
 <img class="bg-img bg-code3" src="code3.ico" alt="Περιγραφή" onclick="zoomImage(this.src)" onerror="this.style.display='none'">
 
-<!-- Zoom modal -->
 <div class="zoom-modal" id="zoomModal" onclick="if(event.target===this)closeZoom()">
   <button class="close-zoom" onclick="closeZoom()">×</button>
   <img id="zoomImg" src="" alt="">
 </div>
 
-<!-- ============ PYTHON CODE (raw, κρυμμένα) ============ -->
-
-<script type="text/plain" id="py_task1">
-# (α) Συνθήκες
+<!-- ============ PYTHON CODE (template literals) ============ -->
+<script>
+const PY_CODE = {
+  py_task1: `# (α) Συνθήκες
 age >= 18 and age <= 27
 parking_place % 5 == 0 and parking_place % 6 != 0
 weight % 50 == 0 and weight <= 5000
@@ -477,70 +545,59 @@ temp < 19.5 or temp > 27.5
 # (β) Αριθμητικές
 3 * x ** 2 + 4 * y // 2 - z % 3
 (a + b) * (c - d) / (e ** 2 + f * g)
-(x // y % z) ** (a + b)
-</script>
+(x // y % z) ** (a + b)`,
 
-<script type="text/plain" id="py_task2">
-print("ΣΚΑΛΑ ΑΡΙΘΜΩΝ")
+  py_task2: `print("ΣΚΑΛΑ ΑΡΙΘΜΩΝ")
 
 while True:
     n = int(input("Δώστε έναν αριθμό από 1 έως 9, ή 0 για έξοδο: "))
-    
+
     # Έλεγχος εγκυρότητας εισόδου (αμυντικός προγραμματισμός)
     while n != 0 and (n < 1 or n > 9):
         n = int(input("Δώστε έναν αριθμό από 1 έως 9, ή 0 για έξοδο: "))
-    
+
     # Έξοδος από το πρόγραμμα
     if n == 0:
         break
-    
+
     # Εκτύπωση της σκάλας αριθμών
     for i in range(1, n + 1):
         for j in range(1, i + 1):
             print(j, end=" ")
         print()
 
-print("Τέλος Προγράμματος")
-</script>
+print("Τέλος Προγράμματος")`,
 
-<script type="text/plain" id="py_task3a">
-# Αμυντικός έλεγχος εισόδου
+  py_task3a: `# Αμυντικός έλεγχος εισόδου
 n = int(input("Δώστε το n (10-100000): "))
 while n < 10 or n > 100000:
     n = int(input("Δώστε το n (10-100000): "))
 
-num = n #Εκχωρούμε την μεταβλητή n στην μεταβλητή num
-
-digit_sum = 0 #Αρχικοποίηση του αθροίσματος με την τιμή 0
-
-largest_digit = 0 #Αρχικοποίηση του μεγαλύτερου ψηφίου με την τιμή 0
+num = n       # Εκχωρούμε την μεταβλητή n στην num
+digit_sum = 0
+largest_digit = 0
 
 # Επεξεργασία ψηφίων αποκλειστικά με % 10 και // 10
 while num > 0:
-    digit = num % 10          # εύρεση τελευταίου ψηφίου
-    digit_sum += digit        # άθροιση
+    digit = num % 10
+    digit_sum += digit
     if digit > largest_digit:
-        largest_digit = digit # ενημέρωση μέγιστου ψηφίου
-    num = num // 10           # αφαίρεση τελευταίου ψηφίου
+        largest_digit = digit
+    num = num // 10
 
 print(f"Άθροισμα ψηφίων: {digit_sum}")
-print(f"Μεγαλύτερο ψηφίο: {largest_digit}")
-</script>
+print(f"Μεγαλύτερο ψηφίο: {largest_digit}")`,
 
-<script type="text/plain" id="py_task3b">
-count = 0
+  py_task3b: `count = 0
 smallest = None
 largest = None
-# Προκαθορισμένος αριθμός επαναλήψεων
+
 for n in range(10, 100001):
-    num = n 
+    num = n
     digit_sum = 0
-    
-    # Υπολογισμός αθροίσματος ψηφίων
     while num > 0:
         digit_sum += num % 10
         num = num // 10
-        
     if digit_sum == 20:
         count += 1
         if smallest is None:
@@ -548,259 +605,979 @@ for n in range(10, 100001):
         largest = n
 
 print(f"Πλήθος αριθμών: {count}")
-print(f"Μικρότερος αριθμός:  {smallest}")
-print(f"Μεγαλύτερος αριθμός: {largest}")
+print(f"Μικρότερος αριθμός: {smallest}")
+print(f"Μεγαλύτερος αριθμός: {largest}")`,
+
+  py_ge2t1: `# ΥΠΟΕΡΓΑΣΙΑ 1 – Ταινίες
+movie = "Inception | 2010 | ChristopherNolan"
+
+print(movie.split(" | ")[0])
+print(movie.replace(" | ", " - ").replace("ChristopherNolan", "Christopher Nolan"))
+print(movie.split(" | ")[1])
+print(movie.split(" | ")[2][11:])
+print(movie[::-1])
+print(movie.split(" | ")[2][:11] + " " + movie.split(" | ")[2][11:])
+print(movie[0:17:2] + movie[20:30:2] + movie[31:34:2])
+print(movie[30:35:2])
+
+# Μέρος Β – Σύνολα
+action = {"M01", "M02", "M03", "M07"}
+comedy = {"M02", "M04", "M06"}
+drama  = {"M03", "M05", "M07", "M08"}
+awarded = {"M01", "M03", "M04", "M08"}
+
+print(action & awarded)
+print(action ^ comedy)
+print(awarded - action)
+print((action - comedy - drama) | (comedy - action - drama) | (drama - action - comedy))`,
+
+  py_ge2t2f: `# Φίλιοι αριθμοί – με συναρτήσεις
+
+def inputCheck():
+    while True:
+        try:
+            N = int(input("Δώσε ακέραιο 1-10000: "))
+            if 1 <= N <= 10000:
+                return N
+            print("Μη αποδεκτός αριθμός. Προσπάθησε ξανά.")
+        except ValueError:
+            print("Μη έγκυρη είσοδος. Δώσε ακέραιο.")
+
+def sumDivision(number):
+    s = 0
+    for i in range(1, number):
+        if number % i == 0:
+            s += i
+    return s
+
+def buildLists(N):
+    ar = [0] * (N + 1)
+    ath = [0] * (N + 1)
+    for x in range(1, N + 1):
+        ar[x] = x
+        ath[x] = sumDivision(x)
+    return ar, ath
+
+def findPairs(ar, ath, N):
+    pairsFound = []
+    for x in range(1, N + 1):
+        y = ath[x]
+        if x < y <= N and ath[y] == ar[x]:
+            pairsFound.append((ar[x], y))
+    return pairsFound
+
+def printResults(pairsFound, N):
+    if len(pairsFound) == 0:
+        print(f"Στο διάστημα 1..{N} δεν υπάρχουν φίλιοι.")
+    else:
+        for a, b in pairsFound:
+            print(f"Οι αριθμοί {a} και {b} είναι φίλιοι.")
+
+def main():
+    N = inputCheck()
+    ar, ath = buildLists(N)
+    pairs = findPairs(ar, ath, N)
+    printResults(pairs, N)
+
+if __name__ == "__main__":
+    main()`,
+
+  py_ge2t2n: `# Φίλιοι αριθμοί – χωρίς συναρτήσεις
+
+while True:
+    N = int(input("Δώστε ακέραιο 1-10000: "))
+    if 1 <= N <= 10000:
+        break
+
+ar = [0] * (N + 1)
+ath = [0] * (N + 1)
+
+for x in range(1, N + 1):
+    s = 0
+    ar[x] = x
+    for i in range(1, x + 1):
+        if x != i and x % i == 0:
+            s += i
+    ath[x] = s
+
+pairsFound = set()
+for m in range(1, N + 1):
+    j = int(ath[m])
+    if j > m and j <= N and ath[j] == m:
+        pairsFound.add((ar[m], ar[j]))
+        print(f"Οι αριθμοί {ar[m]} και {ar[j]} είναι φίλιοι.")
+
+if len(pairsFound) == 0:
+    print(f"Στο διάστημα 1..{N} δεν υπάρχουν φίλιοι.")`,
+
+  py_ge2t3: `# Άσκηση 3 – Συναρτήσεις & δομές (4 μονάδες)
+
+flights = {
+    "GR101": [
+        ("Αθανάσιος Βέγγος", 18.5),
+        ("Διονύσιος Παπαγιαννόπουλος", 24.0),
+        ("Τζένη Καρέζη", 22.0)
+    ],
+    "GR202": [
+        ("Νίκος Σταυρίδης", 26.5),
+        ("Τζένη Καρέζη", 15.0),
+        ("Χλόη Λιάσκου", 20.0)
+    ],
+    "GR303": [
+        ("Δημήτρης Παπαμιχαήλ", 17.5),
+        ("Αλίκη Βουγιουκλάκη", 32.0),
+        ("Χλόη Λιάσκου", 20.0),
+        ("Νίκος Ξανθόπουλος", 7.5)
+    ],
+    "GR404": [
+        ("Ορέστης Μακρής", 13.0),
+        ("Γεωργία Βασιλειάδου", 25.0)
+    ]
+}
+
+FREE_LIMIT = 23
+MAX_WEIGHT = 32
+FEE_PER_KG = 10
+
+def show_flights(flights):
+    for code, bags in flights.items():
+        print(f"Πτήση {code}:")
+        if not bags:
+            print("  Δεν υπάρχουν επιβάτες.")
+        for name, w in bags:
+            print(f"  {name}: {w:.1f} kg")
+
+def read_flight_code(flights, prompt):
+    while True:
+        code = input(prompt).strip().upper()
+        if code == "":
+            return None
+        if code in flights:
+            return code
+        print("Δεν υπάρχει πτήση με αυτόν τον κωδικό.")
+
+def read_weight():
+    while True:
+        text = input("Βάρος (kg): ").strip()
+        if text.replace('.', '', 1).isdecimal():
+            w = float(text)
+            if 0 < w <= MAX_WEIGHT:
+                return w
+            print(f"0 < βάρος <= {MAX_WEIGHT}")
+        else:
+            print("Θετικός αριθμός, π.χ. 25 ή 25.5")
+
+def has_passenger(passengers, name):
+    for p, w in passengers:
+        if p == name:
+            return True
+    return False
+
+# Α. baggage_fee
+def baggage_fee(weight):
+    if weight <= FREE_LIMIT:
+        return 0
+    return (weight - FREE_LIMIT) * FEE_PER_KG
+
+# Β. total_weight
+def total_weight(bags):
+    total = 0
+    for _, w in bags:
+        total += w
+    return total
+
+# Γ. check_in
+def check_in(flights):
+    code = read_flight_code(flights, "Κωδικός πτήσης: ")
+    if code is None:
+        return 0
+    name = input("Ονοματεπώνυμο: ").strip()
+    if has_passenger(flights[code], name):
+        print(f"Ο {name} υπάρχει ήδη στην {code}.")
+        return 0
+    w = read_weight()
+    flights[code].append((name, w))
+    fee = baggage_fee(w)
+    print(f"Επιτυχία: {name} → {code}. Χρέωση: {fee:.2f} €")
+    return fee
+
+# Δ. move_passenger
+def move_passenger(flights):
+    src = read_flight_code(flights, "Από: ")
+    if src is None:
+        return
+    dst = read_flight_code(flights, "Προς: ")
+    if dst is None:
+        return
+    if src == dst:
+        print("Ίδια πτήση.")
+        return
+    name = input("Ονοματεπώνυμο: ").strip()
+    if not has_passenger(flights[src], name):
+        print(f"Ο {name} δεν είναι στην {src}.")
+        return
+    if has_passenger(flights[dst], name):
+        print(f"Ο {name} είναι ήδη στην {dst}.")
+        return
+    for i, (p, w) in enumerate(flights[src]):
+        if p == name:
+            bag = (p, w)
+            del flights[src][i]
+            break
+    flights[dst].append(bag)
+    print(f"Μεταφορά {name}: {src} → {dst}")
+
+# Ε. heaviest_bag
+def heaviest_bag(flights):
+    best = None
+    for code, bags in flights.items():
+        for n, w in bags:
+            if best is None or w > best[2]:
+                best = (code, n, w)
+    return best
+
+# ΣΤ. passengers_on_all
+def passengers_on_all(flights):
+    if not flights:
+        return set()
+    result = None
+    for code, bags in flights.items():
+        names = set()
+        for n, _ in bags:
+            names.add(n)
+        result = names if result is None else (result & names)
+    return result or set()
+
+def statistics(flights):
+    for code, bags in flights.items():
+        print(f"{code}: {len(bags)} βαλίτσες, {total_weight(bags):.1f} kg")
+    h = heaviest_bag(flights)
+    if h is None:
+        print("Καμία αποσκευή.")
+    else:
+        print(f"Βαρύτερη: {h[2]:.1f} kg ({h[1]}, {h[0]})")
+    common = passengers_on_all(flights)
+    if common:
+        print("Κοινοί:", ", ".join(sorted(common)))
+    else:
+        print("Κανένας δεν είναι σε όλες.")
+
+def menu():
+    print("\\n1. Εμφάνιση  2. Check-in  3. Μεταφορά  4. Στατιστικά")
+    return input("Επιλογή (0=έξοδος): ").strip()
+
+def main():
+    total_fees = 0
+    while True:
+        c = menu()
+        if c == "0":
+            break
+        elif c == "1":
+            show_flights(flights)
+        elif c == "2":
+            total_fees += check_in(flights)
+        elif c == "3":
+            move_passenger(flights)
+        elif c == "4":
+            statistics(flights)
+        else:
+            print("Μη έγκυρη επιλογή.")
+    print(f"Σύνολο χρεώσεων: {total_fees:.2f} €")
+
+if __name__ == "__main__":
+    main()`,
+
+  py_ask1: `# Χειρισμός τράπουλας
+
+suits = ['♠', '♥', '♦', '♣']
+ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']
+
+def create_deck():
+    deck = []
+    for s in suits:
+        for r in ranks:
+            deck.append((r, s))
+    return deck
+
+def shuffle_deck(deck):
+    import random
+    random.shuffle(deck)
+    return deck
+
+def deal(deck, n):
+    hand = deck[:n]
+    rest = deck[n:]
+    return hand, rest
+
+def show_hand(hand):
+    return " ".join(f"{r}{s}" for r, s in hand)
+
+deck = create_deck()
+print(f"Πλήθος καρτών: {len(deck)}")
+print(f"Πρώτη κάρτα: {deck[0]}")
+shuffle_deck(deck)
+print(f"Μετά το ανακάτεμα: {deck[0]}")
+hand, rest = deal(deck, 5)
+print(f"Χέρι: {show_hand(hand)}")
+print(f"Υπόλοιπο: {len(rest)} κάρτες")`,
+
+  py_ask2: `# Αμυντική συνάρτηση εισόδου ακεραίου
+
+def read_int(prompt, low=None, high=None):
+    """Διαβάζει ακέραιο με αμυντικό έλεγχο.
+    low/high: προαιρετικά όρια (συμπεριλαμβάνονται)."""
+    while True:
+        try:
+            value = int(input(prompt))
+            if low is not None and value < low:
+                print(f"Πρέπει >= {low}. Ξανά:")
+                continue
+            if high is not None and value > high:
+                print(f"Πρέπει <= {high}. Ξανά:")
+                continue
+            return value
+        except ValueError:
+            print("Δώσε ακέραιο αριθμό.")
+
+# Παραδείγματα χρήσης
+age = read_int("Ηλικία (1-120): ", 1, 120)
+print(f"Δεκτή ηλικία: {age}")
+
+n = read_int("N (10-100): ", 10, 100)
+print(f"Δεκτό N: {n}")`,
+
+  py_ask3: `# Μετατροπή συμβολοσειράς σε tokens
+
+def tokenize(expr):
+    tokens = []
+    i = 0
+    while i < len(expr):
+        ch = expr[i]
+        if ch.isspace():
+            i += 1
+        elif ch in "+-*/()":
+            tokens.append(ch)
+            i += 1
+        elif ch.isdigit() or ch == '.':
+            j = i
+            while j < len(expr) and (expr[j].isdigit() or expr[j] == '.'):
+                j += 1
+            tokens.append(expr[i:j])
+            i = j
+        else:
+            raise ValueError(f"Άγνωστος χαρακτήρας: {ch!r}")
+    return tokens
+
+# Παράδειγμα
+expr = "12 + 3 * (4 - 5.5)"
+tokens = tokenize(expr)
+print(f"Έκφραση: {expr}")
+print(f"Tokens: {tokens}")
+print(f"Πλήθος: {len(tokens)}")`,
+
+  py_ask4: `# Ομαδοποίηση λέξεων σε ομάδες αναγραμμάτων
+
+def group_anagrams(words):
+    groups = {}
+    for w in words:
+        key = "".join(sorted(w.lower()))
+        if key not in groups:
+            groups[key] = []
+        groups[key].append(w)
+    return groups
+
+words = ["listen", "silent", "enlist", "cat", "act", "tac", "dog"]
+groups = group_anagrams(words)
+
+print("Ομάδες αναγραμμάτων:")
+for key, group in groups.items():
+    if len(group) > 1:
+        print(f"  {key}: {group}")
+
+# Μόνο οι ομάδες με >1 λέξη
+anagram_groups = [g for g in groups.values() if len(g) > 1]
+print(f"\\nΠλήθος ομάδων: {len(anagram_groups)}")
+for g in anagram_groups:
+    print(f"  {g}")`
+};
 </script>
 
-<!-- ============ JAVASCRIPT ============ -->
-
+<!-- ============ MAIN SCRIPT ============ -->
 <script>
-/* ====== SYNTAX HIGHLIGHTER (ΔΙΟΡΘΩΜΕΝΟ) ====== */
-function escapeHtml(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
+(function() {
+  'use strict';
 
-function highlightPython(code) {
-  try {
-    const tokenRe = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(#[^\n]*)|\b(def|return|if|elif|else|for|while|in|not|and|or|True|False|None|try|except|global|import|from|class|with|as|pass|break|continue|lambda|yield|is|range|print|input|int|str|float|bool|len)\b|(\b\d+(?:\.\d+)?\b)/g;
-    let result = '';
-    let lastIndex = 0;
-    let m;
-    while ((m = tokenRe.exec(code)) !== null) {
-      result += escapeHtml(code.slice(lastIndex, m.index));
-      if (m[1]) {
-        result += '<span class="str">' + escapeHtml(m[1]) + '</span>';
-      } else if (m[2]) {
-        result += '<span class="cmt">' + escapeHtml(m[2]) + '</span>';
-      } else if (m[3]) {
-        result += '<span class="kw">' + m[3] + '</span>';
-      } else if (m[4]) {
-        result += '<span class="num">' + m[4] + '</span>';
-      }
-      lastIndex = m.index + m[0].length;
-    }
-    result += escapeHtml(code.slice(lastIndex));
-    return result;
-  } catch (e) {
-    // Fallback: αν κάτι πάει στραβά, δείξε σκέτο κείμενο
-    return escapeHtml(code);
-  }
-}
-
-/* ====== COPY CODE ====== */
-async function copyCode(id, btn) {
-  const el = document.getElementById(id);
-  if (!el) { alert('Σφάλμα: δεν βρέθηκε ο κώδικας.'); return; }
-  const code = el.textContent.trim();
-  try {
-    await navigator.clipboard.writeText(code);
-    btn.textContent = '✓ Αντιγράφηκε';
-    btn.classList.add('copied');
-    setTimeout(() => {
-      btn.textContent = '📋 Αντιγραφή';
-      btn.classList.remove('copied');
-    }, 1800);
-  } catch (e) {
-    // Fallback για browsers που δεν επιτρέπουν clipboard API
-    const ta = document.createElement('textarea');
-    ta.value = code;
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.select();
+  /* ---------- SAFE POPULATE ---------- */
+  function safeSet(id, code) {
+    var el = document.getElementById(id);
+    if (!el) return;
     try {
-      document.execCommand('copy');
+      el.textContent = code;
+    } catch (e) { console.error('set failed', id, e); }
+  }
+
+  /* ---------- HIGHLIGHT (safe) ---------- */
+  function highlightPython(code) {
+    try {
+      var html = code
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      var lines = html.split('\n');
+      var out = [];
+      for (var idx = 0; idx < lines.length; idx++) {
+        var line = lines[idx];
+        var codePart = line;
+        var commentPart = '';
+        var inStr = null;
+        for (var i = 0; i < line.length; i++) {
+          var c = line[i];
+          if (inStr) {
+            if (c === '\\') { i++; continue; }
+            if (c === inStr) inStr = null;
+          } else if (c === '"' || c === "'") {
+            inStr = c;
+          } else if (c === '#') {
+            codePart = line.slice(0, i);
+            commentPart = line.slice(i);
+            break;
+          }
+        }
+        // Strings
+        codePart = codePart.replace(/"(?:[^"\\]|\\.)*"/g, '<span class="str">$&</span>');
+        codePart = codePart.replace(/'(?:[^'\\]|\\.)*'/g, '<span class="str">$&</span>');
+        // Keywords
+        codePart = codePart.replace(
+          /\b(def|return|if|elif|else|for|while|in|not|and|or|True|False|None|try|except|import|from|class|with|as|pass|break|continue|range|print|input|int|str|float|global|lambda|yield|is)\b/g,
+          '<span class="kw">$1</span>'
+        );
+        out.push(codePart + (commentPart ? '<span class="cmt">' + commentPart + '</span>' : ''));
+      }
+      return out.join('\n');
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /* ---------- INIT CODE ---------- */
+  try {
+    for (var key in PY_CODE) {
+      if (PY_CODE.hasOwnProperty(key)) {
+        safeSet(key, PY_CODE[key]);
+      }
+    }
+  } catch (e) { console.error('init code error', e); }
+
+  /* ---------- APPLY HIGHLIGHT (optional) ---------- */
+  setTimeout(function() {
+    for (var key in PY_CODE) {
+      if (PY_CODE.hasOwnProperty(key)) {
+        var el = document.getElementById(key);
+        if (!el) continue;
+        try {
+          var hl = highlightPython(PY_CODE[key]);
+          if (hl) el.innerHTML = hl;
+        } catch (e) { /* keep plain */ }
+      }
+    }
+  }, 100);
+
+  /* ---------- COPY CODE ---------- */
+  window.copyCode = function(id, btn) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var code = el.textContent;
+    function done() {
       btn.textContent = '✓ Αντιγράφηκε';
       btn.classList.add('copied');
-      setTimeout(() => {
+      setTimeout(function() {
         btn.textContent = '📋 Αντιγραφή';
         btn.classList.remove('copied');
       }, 1800);
-    } catch (err) {
-      alert('Δεν ήταν δυνατή η αντιγραφή. Επίλεξε τον κώδικα χειροκίνητα.');
     }
-    document.body.removeChild(ta);
-  }
-}
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = code;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        done();
+      } catch (e) { alert('Δεν έγινε αντιγραφή.'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  };
 
-/* ====== TABS ====== */
-document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    tab.classList.add('active');
-    document.getElementById(tab.dataset.tab).classList.add('active');
+  /* ---------- GE TABS ---------- */
+  var geTabs = document.querySelectorAll('.tab-ge');
+  geTabs.forEach(function(t) {
+    t.addEventListener('click', function() {
+      var ge = t.dataset.ge;
+      geTabs.forEach(function(x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      document.getElementById('subGE1').style.display = ge === 'ge1' ? 'flex' : 'none';
+      document.getElementById('subGE2').style.display = ge === 'ge2' ? 'flex' : 'none';
+      document.getElementById('subASK').style.display = ge === 'ask' ? 'flex' : 'none';
+      document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+      var target = ge === 'ge1' ? 't1_1' : ge === 'ge2' ? 't2_1' : 'ask1';
+      document.getElementById(target).classList.add('active');
+      // activate first sub-tab
+      var subNav = document.getElementById(ge === 'ge1' ? 'subGE1' : ge === 'ge2' ? 'subGE2' : 'subASK');
+      var firstTab = subNav.querySelector('.tab');
+      if (firstTab) {
+        subNav.querySelectorAll('.tab').forEach(function(x) { x.classList.remove('active'); });
+        firstTab.classList.add('active');
+      }
+    });
   });
-});
 
-/* ====== ΥΠΟΕΡΓΑΣΙΑ 2 - LADDER ====== */
-let ladderRunning = true;
+  /* ---------- SUB TABS ---------- */
+  document.querySelectorAll('.tabs .tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var parent = tab.closest('.tabs');
+      parent.querySelectorAll('.tab').forEach(function(x) { x.classList.remove('active'); });
+      tab.classList.add('active');
+      document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+      var target = document.getElementById(tab.dataset.tab);
+      if (target) target.classList.add('active');
+    });
+  });
 
-function runLadder() {
-  const input = document.getElementById('ladderInput');
-  const out = document.getElementById('ladderOutput');
-  const log = document.getElementById('ladderLog');
-  const val = input.value.trim();
-
-  if (!ladderRunning) {
-    out.className = 'output-box info';
-    out.textContent = 'Το πρόγραμμα έχει τερματίσει. Πάτα «Επανεκκίνηση».';
-    return;
-  }
-
-  if (!/^\d+$/.test(val)) {
-    out.className = 'output-box error';
-    out.textContent = 'Γράψε έναν ακέραιο από 1 έως 9, ή 0 για έξοδο.';
-    input.value = ''; input.focus(); return;
-  }
-
-  const n = parseInt(val, 10);
-
-  if (n === 0) {
-    ladderRunning = false;
-    out.className = 'output-box';
-    out.textContent = 'Τέλος Προγράμματος';
-    log.innerHTML += '<div class="log-entry"><span class="log-input">n = 0</span><div class="ladder">Τέλος Προγράμματος</div></div>';
+  /* ---------- GE1 TASK 2: LADDER ---------- */
+  var ladderRunning = true;
+  window.runLadder = function() {
+    var input = document.getElementById('ladderInput');
+    var out = document.getElementById('ladderOut');
+    var log = document.getElementById('ladderLog');
+    var val = input.value.trim();
+    if (!ladderRunning) { out.className='output-box info'; out.textContent='Τερμάτισε. Πάτα Επανεκκίνηση.'; return; }
+    if (!/^\d+$/.test(val)) { out.className='output-box error'; out.textContent='Ακέραιος 1-9 ή 0.'; input.value=''; input.focus(); return; }
+    var n = parseInt(val, 10);
+    if (n === 0) {
+      ladderRunning = false;
+      out.className='output-box'; out.textContent='Τέλος Προγράμματος';
+      log.innerHTML += '<div class="log-entry"><span class="prompt">n = 0</span><div class="ok">Τέλος Προγράμματος</div></div>';
+      log.scrollTop = log.scrollHeight;
+      input.value=''; input.disabled = true;
+      return;
+    }
+    if (n < 1 || n > 9) { out.className='output-box error'; out.textContent='Μη έγκυρος. 1-9 ή 0.'; input.value=''; input.focus(); return; }
+    var html = '';
+    for (var i = 1; i <= n; i++) {
+      var line = '';
+      for (var j = 1; j <= i; j++) line += j + ' ';
+      html += '<div class="ok">' + line.trim() + '</div>';
+    }
+    log.innerHTML += '<div class="log-entry"><span class="prompt">n = ' + n + '</span>' + html + '</div>';
     log.scrollTop = log.scrollHeight;
-    input.value = ''; input.disabled = true;
-    return;
-  }
+    out.className='output-box'; out.textContent='Καταχωρήθηκε. Βάλε επόμενο.';
+    input.value=''; input.focus();
+  };
+  window.resetLadder = function() {
+    ladderRunning = true;
+    document.getElementById('ladderLog').innerHTML = '';
+    var out = document.getElementById('ladderOut'); out.className='output-box'; out.textContent='Έτοιμο...';
+    var input = document.getElementById('ladderInput'); input.value=''; input.disabled = false; input.focus();
+  };
 
-  if (n < 1 || n > 9) {
-    out.className = 'output-box error';
-    out.textContent = 'Μη έγκυρος αριθμός. Δώσε 1-9 ή 0 για έξοδο.';
-    input.value = ''; input.focus(); return;
-  }
+  /* ---------- GE1 TASK 3A ---------- */
+  window.runDigitSum = function() {
+    var input = document.getElementById('dsInput');
+    var out = document.getElementById('dsOut');
+    var val = input.value.trim();
+    if (!/^\d+$/.test(val)) { out.className='output-box error'; out.textContent='Δώσε ακέραιο n.'; return; }
+    var n = parseInt(val, 10);
+    if (n < 10 || n > 100000) { out.className='output-box error'; out.textContent='n: 10-100000.'; return; }
+    var num = n, s = 0, big = 0;
+    while (num > 0) { var d = num % 10; s += d; if (d > big) big = d; num = Math.floor(num / 10); }
+    out.className='output-box';
+    out.innerHTML = '<div class="result-box"><div>Άθροισμα: <strong>' + s + '</strong></div><div>Μεγαλύτερο: <strong>' + big + '</strong></div></div>';
+  };
 
-  let html = '<div class="ladder">';
-  for (let i = 1; i <= n; i++) {
-    let line = '';
-    for (let j = 1; j <= i; j++) line += j + ' ';
-    html += '<div>' + line.trim() + '</div>';
-  }
-  html += '</div>';
-
-  log.innerHTML += `<div class="log-entry"><span class="log-input">n = ${n}</span>${html}</div>`;
-  log.scrollTop = log.scrollHeight;
-
-  out.className = 'output-box';
-  out.textContent = 'Το μάθημα καταχωρίστηκε. Βάλε το επόμενο (1-9 ή 0).';
-  input.value = ''; input.focus();
-}
-
-function resetLadder() {
-  ladderRunning = true;
-  document.getElementById('ladderLog').innerHTML = '';
-  const out = document.getElementById('ladderOutput');
-  out.className = 'output-box'; out.textContent = '';
-  const input = document.getElementById('ladderInput');
-  input.value = ''; input.disabled = false; input.focus();
-}
-
-/* ====== ΥΠΟΕΡΓΑΣΙΑ 3A - DIGIT SUM ====== */
-function runDigitSum() {
-  const input = document.getElementById('dsInput');
-  const out = document.getElementById('dsOutput');
-  const val = input.value.trim();
-
-  if (!/^\d+$/.test(val)) {
-    out.className = 'output-box error';
-    out.textContent = 'Δώσε ακέραιο n (10-100000).';
-    return;
-  }
-  const n = parseInt(val, 10);
-
-  if (n < 10 || n > 100000) {
-    out.className = 'output-box error';
-    out.textContent = 'Το n πρέπει να είναι μεταξύ 10 και 100000.';
-    return;
-  }
-
-  let num = n, digitSum = 0, largest = 0;
-  while (num > 0) {
-    const digit = num % 10;
-    digitSum += digit;
-    if (digit > largest) largest = digit;
-    num = Math.floor(num / 10);
-  }
-
-  out.className = 'output-box';
-  out.innerHTML = `
-    <div class="result-box">
-      <div>Άθροισμα ψηφίων: <strong>${digitSum}</strong></div>
-      <div>Μεγαλύτερο ψηφίο: <strong>${largest}</strong></div>
-    </div>
-  `;
-}
-
-/* ====== ΥΠΟΕΡΓΑΣΙΑ 3B - SEARCH ====== */
-function runSearch() {
-  const out = document.getElementById('searchOutput');
-  out.className = 'output-box info';
-  out.innerHTML = 'Υπολογισμός... ⏳';
-
-  setTimeout(() => {
-    let count = 0, smallest = null, largest = null;
-    for (let n = 10; n <= 100000; n++) {
-      let num = n, digitSum = 0;
-      while (num > 0) {
-        digitSum += num % 10;
-        num = Math.floor(num / 10);
+  /* ---------- GE1 TASK 3B ---------- */
+  window.runSearch = function() {
+    var out = document.getElementById('searchOut');
+    out.className='output-box info'; out.textContent='Υπολογισμός...';
+    setTimeout(function() {
+      var count = 0, smallest = null, largest = null;
+      for (var n = 10; n <= 100000; n++) {
+        var num = n, s = 0;
+        while (num > 0) { s += num % 10; num = Math.floor(num / 10); }
+        if (s === 20) { count++; if (smallest === null) smallest = n; largest = n; }
       }
-      if (digitSum === 20) {
-        count++;
-        if (smallest === null) smallest = n;
-        largest = n;
+      out.className='output-box';
+      out.innerHTML = '<div class="result-box"><div>Πλήθος: <strong>' + count + '</strong></div><div>Μικρότερος: <strong>' + smallest + '</strong></div><div>Μεγαλύτερος: <strong>' + largest + '</strong></div></div>';
+    }, 50);
+  };
+
+  /* ---------- GE2 TASK 1 ---------- */
+  window.runGe2Task1 = function() {
+    var out = document.getElementById('ge2t1Out');
+    var movie = "Inception | 2010 | ChristopherNolan";
+    var action = ["M01","M02","M03","M07"];
+    var comedy = ["M02","M04","M06"];
+    var drama  = ["M03","M05","M07","M08"];
+    var awarded = ["M01","M03","M04","M08"];
+    var inArr = function(a, v) { return a.indexOf(v) >= 0; };
+    var only = function(a, excl) { return a.filter(function(x) { return !excl.some(function(e) { return inArr(e, x); }); }); };
+    var union = function() {
+      var r = [];
+      for (var i = 0; i < arguments.length; i++) {
+        for (var j = 0; j < arguments[i].length; j++) {
+          if (r.indexOf(arguments[i][j]) < 0) r.push(arguments[i][j]);
+        }
+      }
+      return r.sort();
+    };
+    var s1 = action.filter(function(x) { return inArr(awarded, x); }).sort();
+    var s2 = action.filter(function(x) { return !inArr(comedy, x); })
+      .concat(comedy.filter(function(x) { return !inArr(action, x); })).sort();
+    var s3 = awarded.filter(function(x) { return !inArr(action, x); }).sort();
+    var s4 = union(only(action, [comedy, drama]), only(comedy, [action, drama]), only(drama, [action, comedy]));
+    var r1 = movie.split(" | ")[0];
+    var r2 = movie.replace(/ \| /g, " - ").replace("ChristopherNolan", "Christopher Nolan");
+    var r3 = movie.split(" | ")[1];
+    var r4 = movie.split(" | ")[2].slice(11);
+    var r5 = movie.split("").reverse().join("");
+    var r6 = movie.split(" | ")[2].slice(0,11) + " " + movie.split(" | ")[2].slice(11);
+    var r7 = movie.slice(0,17).split("").filter(function(_,i){return i%2===0;}).join("")
+           + movie.slice(20,30).split("").filter(function(_,i){return i%2===0;}).join("")
+           + movie.slice(31,34).split("").filter(function(_,i){return i%2===0;}).join("");
+    var r8 = movie.slice(30,35).split("").filter(function(_,i){return i%2===0;}).join("");
+    out.className='output-box';
+    out.innerHTML = '<div class="result-box">'
+      + '<div>1. <strong>' + r1 + '</strong></div>'
+      + '<div>2. <strong>' + r2 + '</strong></div>'
+      + '<div>3. <strong>' + r3 + '</strong></div>'
+      + '<div>4. <strong>' + r4 + '</strong></div>'
+      + '<div>5. <strong>' + r5 + '</strong></div>'
+      + '<div>6. <strong>' + r6 + '</strong></div>'
+      + '<div>7. <strong>' + r7 + '</strong></div>'
+      + '<div>8. <strong>' + r8 + '</strong></div>'
+      + '<div style="margin-top:6px;border-top:1px dashed #ffd700;padding-top:6px;"></div>'
+      + '<div>Σ1. <strong>' + (s1.join(", ") || "∅") + '</strong></div>'
+      + '<div>Σ2. <strong>' + (s2.join(", ") || "∅") + '</strong></div>'
+      + '<div>Σ3. <strong>' + (s3.join(", ") || "∅") + '</strong></div>'
+      + '<div>Σ4. <strong>' + (s4.join(", ") || "∅") + '</strong></div>'
+      + '</div>';
+  };
+
+  /* ---------- GE2 TASK 2: FRIENDLY ---------- */
+  window.runFriendly = function() {
+    var input = document.getElementById('friendlyInput');
+    var out = document.getElementById('friendlyOut');
+    var val = input.value.trim();
+    if (!/^\d+$/.test(val)) { out.className='output-box error'; out.textContent='Ακέραιος 1-10000.'; return; }
+    var N = parseInt(val, 10);
+    if (N < 1 || N > 10000) { out.className='output-box error'; out.textContent='N: 1-10000.'; return; }
+    out.className='output-box info'; out.textContent='Υπολογισμός...';
+    setTimeout(function() {
+      var sumDiv = function(n) { var s=0; for (var i=1;i<n;i++) if(n%i===0) s+=i; return s; };
+      var ath = [0]; for (var x=1;x<=N;x++) ath[x]=sumDiv(x);
+      var pairs = [];
+      for (var x2=1;x2<=N;x2++) { var y=ath[x2]; if (x2<y && y<=N && ath[y]===x2) pairs.push([x2,y]); }
+      out.className='output-box';
+      if (pairs.length === 0) {
+        out.innerHTML = '<div class="result-box">Στο 1..' + N + ' <strong>δεν υπάρχουν</strong> φίλιοι.</div>';
+      } else {
+        var h = '<div class="result-box">';
+        pairs.forEach(function(p) { h += '<div>Οι <strong>' + p[0] + '</strong> και <strong>' + p[1] + '</strong></div>'; });
+        h += '</div>';
+        out.innerHTML = h;
+      }
+    }, 50);
+  };
+
+  /* ---------- GE2 TASK 3: FLIGHTS ---------- */
+  var fData = {
+    "GR101": [["Αθανάσιος Βέγγος", 18.5], ["Διονύσιος Παπαγιαννόπουλος", 24.0], ["Τζένη Καρέζη", 22.0]],
+    "GR202": [["Νίκος Σταυρίδης", 26.5], ["Τζένη Καρέζη", 15.0], ["Χλόη Λιάσκου", 20.0]],
+    "GR303": [["Δημήτρης Παπαμιχαήλ", 17.5], ["Αλίκη Βουγιουκλάκη", 32.0], ["Χλόη Λιάσκου", 20.0], ["Νίκος Ξανθόπουλος", 7.5]],
+    "GR404": [["Ορέστης Μακρής", 13.0], ["Γεωργία Βασιλειάδου", 25.0]]
+  };
+  var FREE_LIMIT = 23, MAX_WEIGHT = 32, FEE_PER_KG = 10;
+  var fTotalFees = 0;
+
+  function fLog(html, cls) {
+    var log = document.getElementById('fLog');
+    if (!log) return;
+    var div = document.createElement('div');
+    div.className = 'log-entry ' + (cls || 'ok');
+    div.innerHTML = html;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+  function fFee(w) { return w <= FREE_LIMIT ? 0 : (w - FREE_LIMIT) * FEE_PER_KG; }
+  function fHas(bags, name) { return bags.some(function(b) { return b[0] === name; }); }
+
+  window.fShow = function() {
+    var h = '';
+    for (var code in fData) {
+      if (!fData.hasOwnProperty(code)) continue;
+      h += '<span class="prompt">Πτήση ' + code + ':</span>\n';
+      if (fData[code].length === 0) h += '  Δεν υπάρχουν επιβάτες.\n';
+      fData[code].forEach(function(b) { h += '  ' + b[0] + ': ' + b[1].toFixed(1) + ' kg\n'; });
+    }
+    fLog(h, 'ok');
+  };
+
+  window.fCheckInForm = function() {
+    document.getElementById('fForm').innerHTML =
+      '<div class="flights-form">'
+      + '<label>Κωδικός πτήσης</label><input type="text" id="ciCode" placeholder="GR101">'
+      + '<label>Ονοματεπώνυμο</label><input type="text" id="ciName">'
+      + '<label>Βάρος (kg)</label><input type="text" id="ciWeight" placeholder="24.5">'
+      + '<div class="actions">'
+      + '<button class="ok" onclick="fDoCheckIn()">OK</button>'
+      + '<button class="cancel" onclick="fCloseForm()">Άκυρο</button>'
+      + '</div></div>';
+  };
+  window.fCloseForm = function() { document.getElementById('fForm').innerHTML = ''; };
+
+  window.fDoCheckIn = function() {
+    var code = document.getElementById('ciCode').value.trim().toUpperCase();
+    var name = document.getElementById('ciName').value.trim();
+    var wStr = document.getElementById('ciWeight').value.trim();
+    if (!fData[code]) { fLog('Δεν υπάρχει πτήση ' + code + '.', 'err'); return; }
+    if (!name) { fLog('Δώσε όνομα.', 'err'); return; }
+    var w = parseFloat(wStr);
+    if (isNaN(w) || w <= 0 || w > MAX_WEIGHT) { fLog('Βάρος: 0 < w <= ' + MAX_WEIGHT, 'err'); return; }
+    if (fHas(fData[code], name)) { fLog(name + ' υπάρχει ήδη στην ' + code, 'err'); return; }
+    fData[code].push([name, w]);
+    var fee = fFee(w);
+    fTotalFees += fee;
+    fLog('OK: ' + name + ' → ' + code + '. Χρέωση: ' + fee.toFixed(2) + ' €', 'ok');
+    document.getElementById('fForm').innerHTML = '';
+  };
+
+  window.fMoveForm = function() {
+    document.getElementById('fForm').innerHTML =
+      '<div class="flights-form">'
+      + '<label>Από</label><input type="text" id="mvSrc" placeholder="GR101">'
+      + '<label>Προς</label><input type="text" id="mvDst" placeholder="GR202">'
+      + '<label>Ονοματεπώνυμο</label><input type="text" id="mvName">'
+      + '<div class="actions">'
+      + '<button class="ok" onclick="fDoMove()">OK</button>'
+      + '<button class="cancel" onclick="fCloseForm()">Άκυρο</button>'
+      + '</div></div>';
+  };
+
+  window.fDoMove = function() {
+    var src = document.getElementById('mvSrc').value.trim().toUpperCase();
+    var dst = document.getElementById('mvDst').value.trim().toUpperCase();
+    var name = document.getElementById('mvName').value.trim();
+    if (!fData[src]) { fLog('Δεν υπάρχει ' + src, 'err'); return; }
+    if (!fData[dst]) { fLog('Δεν υπάρχει ' + dst, 'err'); return; }
+    if (src === dst) { fLog('Ίδια πτήση.', 'err'); return; }
+    if (!fHas(fData[src], name)) { fLog(name + ' δεν είναι στην ' + src, 'err'); return; }
+    if (fHas(fData[dst], name)) { fLog(name + ' υπάρχει ήδη στην ' + dst, 'err'); return; }
+    var idx = -1;
+    for (var i = 0; i < fData[src].length; i++) { if (fData[src][i][0] === name) { idx = i; break; } }
+    var bag = fData[src][idx];
+    fData[src].splice(idx, 1);
+    fData[dst].push(bag);
+    fLog('Μεταφορά ' + name + ': ' + src + ' → ' + dst, 'ok');
+    document.getElementById('fForm').innerHTML = '';
+  };
+
+  window.fStats = function() {
+    var h = '';
+    for (var code in fData) {
+      if (!fData.hasOwnProperty(code)) continue;
+      var total = fData[code].reduce(function(s, b) { return s + b[1]; }, 0);
+      h += 'Πτήση ' + code + ': ' + fData[code].length + ' βαλίτσες, ' + total.toFixed(1) + ' kg\n';
+    }
+    var best = null;
+    for (var code2 in fData) {
+      if (!fData.hasOwnProperty(code2)) continue;
+      fData[code2].forEach(function(b) { if (!best || b[1] > best[2]) best = [code2, b[0], b[1]]; });
+    }
+    if (!best) h += 'Καμία αποσκευή.\n';
+    else h += 'Βαρύτερη: ' + best[2].toFixed(1) + ' kg (' + best[1] + ', ' + best[0] + ')\n';
+    var result = null;
+    for (var code3 in fData) {
+      if (!fData.hasOwnProperty(code3)) continue;
+      var names = {};
+      fData[code3].forEach(function(b) { names[b[0]] = true; });
+      if (result === null) {
+        result = {};
+        for (var nm in names) result[nm] = true;
+      } else {
+        for (var nm2 in result) { if (!names[nm2]) delete result[nm2]; }
+      }
+    }
+    var common = result ? Object.keys(result).sort() : [];
+    if (common.length > 0) h += 'Κοινοί επιβάτες: ' + common.join(', ') + '\n';
+    else h += 'Κανένας σε όλες τις πτήσεις.\n';
+    fLog(h, 'ok');
+  };
+
+  window.fExit = function() {
+    var el = document.getElementById('fFees');
+    el.style.display = 'block';
+    el.textContent = 'Σύνολο χρεώσεων: ' + fTotalFees.toFixed(2) + ' €';
+  };
+
+  /* ---------- ASK 1: DECK ---------- */
+  var deck = [];
+  var SUITS = ['♠', '♥', '♦', '♣'];
+  var RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  function makeDeck() {
+    var d = [];
+    for (var s = 0; s < SUITS.length; s++)
+      for (var r = 0; r < RANKS.length; r++)
+        d.push([RANKS[r], SUITS[s]]);
+    return d;
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function fmtCard(c) { return c[0] + c[1]; }
+  window.deckCreate = function() {
+    deck = makeDeck();
+    var out = document.getElementById('deckOut');
+    out.className = 'output-box';
+    out.innerHTML = '<div class="result-box"><div>Πλήθος καρτών: <strong>' + deck.length + '</strong></div>'
+      + '<div>Πρώτη κάρτα: <strong>' + fmtCard(deck[0]) + '</strong></div>'
+      + '<div>Τελευταία: <strong>' + fmtCard(deck[deck.length-1]) + '</strong></div></div>';
+  };
+  window.deckShuffle = function() {
+    if (deck.length === 0) { document.getElementById('deckOut').textContent = 'Πάτα πρώτα Δημιουργία.'; return; }
+    shuffle(deck);
+    var out = document.getElementById('deckOut');
+    out.className = 'output-box';
+    out.innerHTML = '<div class="result-box"><div>Ανακατεύτηκε!</div>'
+      + '<div>Πρώτη κάρτα: <strong>' + fmtCard(deck[0]) + '</strong></div></div>';
+  };
+  window.deckDeal = function() {
+    if (deck.length === 0) { document.getElementById('deckOut').textContent = 'Πάτα πρώτα Δημιουργία.'; return; }
+    if (deck.length < 5) { document.getElementById('deckOut').textContent = 'Δεν αρκούν κάρτες.'; return; }
+    var hand = deck.slice(0, 5);
+    deck = deck.slice(5);
+    var out = document.getElementById('deckOut');
+    out.className = 'output-box';
+    out.innerHTML = '<div class="result-box"><div>Χέρι: <strong>' + hand.map(fmtCard).join(' ') + '</strong></div>'
+      + '<div>Υπόλοιπο: <strong>' + deck.length + '</strong> κάρτες</div></div>';
+  };
+
+  /* ---------- ASK 2: DEFENSIVE ---------- */
+  window.runDefensive = function() {
+    var input = document.getElementById('defInput');
+    var out = document.getElementById('defOut');
+    var v = input.value.trim();
+    if (!/^-?\d+$/.test(v)) {
+      out.className = 'output-box error';
+      out.textContent = 'Δεν είναι ακέραιος. Η συνάρτηση θα ζητούσε ξανά (αμυντικός έλεγχος).';
+      return;
+    }
+    var n = parseInt(v, 10);
+    out.className = 'output-box';
+    out.innerHTML = '<div class="result-box"><div>Δεκτός ακέραιος: <strong>' + n + '</strong></div>'
+      + '<div>Παράδειγμα: <strong>age = read_int("Ηλικία (1-120): ", 1, 120) → ' + n + '</strong></div></div>';
+  };
+
+  /* ---------- ASK 3: TOKENIZE ---------- */
+  window.runTokenize = function() {
+    var input = document.getElementById('tokInput');
+    var out = document.getElementById('tokOut');
+    var expr = input.value;
+    var tokens = [];
+    var i = 0;
+    var ok = true;
+    var errMsg = '';
+    while (i < expr.length) {
+      var ch = expr[i];
+      if (ch === ' ' || ch === '\t') { i++; }
+      else if ('+-*/()'.indexOf(ch) >= 0) { tokens.push(ch); i++; }
+      else if (ch >= '0' && ch <= '9' || ch === '.') {
+        var j = i;
+        while (j < expr.length && ((expr[j] >= '0' && expr[j] <= '9') || expr[j] === '.')) j++;
+        tokens.push(expr.slice(i, j));
+        i = j;
+      } else {
+        ok = false;
+        errMsg = 'Άγνωστος χαρακτήρας: ' + JSON.stringify(ch);
+        break;
       }
     }
     out.className = 'output-box';
-    out.innerHTML = `
-      <div class="result-box">
-        <div>Πλήθος αριθμών: <strong>${count}</strong></div>
-        <div>Μικρότερος αριθμός: <strong>${smallest}</strong></div>
-        <div>Μεγαλύτερος αριθμός: <strong>${largest}</strong></div>
-      </div>
-    `;
-  }, 50);
-}
+    if (!ok) {
+      out.className = 'output-box error';
+      out.textContent = errMsg;
+      return;
+    }
+    var display = tokens.map(function(t) { return "'" + t + "'"; }).join(', ');
+    out.innerHTML = '<div class="result-box">'
+      + '<div>Έκφραση: <strong>' + escapeHtml(expr) + '</strong></div>'
+      + '<div>Tokens: <strong>[' + display + ']</strong></div>'
+      + '<div>Πλήθος: <strong>' + tokens.length + '</strong></div></div>';
+  };
 
-/* ====== ZOOM ====== */
-function zoomImage(src) {
-  document.getElementById('zoomImg').src = src;
-  document.getElementById('zoomModal').classList.add('show');
-}
-function closeZoom() {
-  document.getElementById('zoomModal').classList.remove('show');
-}
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeZoom();
-});
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
 
-/* ====== ENTER KEY ====== */
-document.getElementById('ladderInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter') { e.preventDefault(); runLadder(); }
-});
-document.getElementById('dsInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter') { e.preventDefault(); runDigitSum(); }
-});
+  /* ---------- ASK 4: ANAGRAMS ---------- */
+  window.runAnagrams = function() {
+    var input = document.getElementById('anaInput');
+    var out = document.getElementById('anaOut');
+    var raw = input.value;
+    var words = raw.split(',').map(function(w) { return w.trim(); }).filter(function(w) { return w.length > 0; });
+    if (words.length === 0) { out.className = 'output-box error'; out.textContent = 'Δώσε λέξεις.'; return; }
+    var groups = {};
+    words.forEach(function(w) {
+      var key = w.toLowerCase().split('').sort().join('');
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(w);
+    });
+    var multi = [];
+    for (var k in groups) if (groups[k].length > 1) multi.push(groups[k]);
+    var html = '<div class="result-box">';
+    html += '<div>Πλήθος ομάδων (>1): <strong>' + multi.length + '</strong></div>';
+    multi.forEach(function(g) { html += '<div>→ <strong>' + g.join(', ') + '</strong></div>'; });
+    html += '</div>';
+    out.className = 'output-box';
+    out.innerHTML = html;
+  };
 
-/* ====== INIT: γέμισε τον κώδικα ====== */
-window.addEventListener('load', () => {
-  const mapping = [
-    ['py_task1',  'code_task1'],
-    ['py_task2',  'code_task2'],
-    ['py_task3a', 'code_task3a'],
-    ['py_task3b', 'code_task3b'],
-  ];
-  mapping.forEach(([srcId, dstId]) => {
-    const src = document.getElementById(srcId);
-    const dst = document.getElementById(dstId);
-    if (!src || !dst) return;
-    const raw = src.textContent.replace(/^\n+/, '').trim();
-    dst.innerHTML = highlightPython(raw);
+  /* ---------- ZOOM ---------- */
+  window.zoomImage = function(src) {
+    var m = document.getElementById('zoomModal');
+    document.getElementById('zoomImg').src = src;
+    m.classList.add('show');
+  };
+  window.closeZoom = function() {
+    document.getElementById('zoomModal').classList.remove('show');
+  };
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') window.closeZoom(); });
+
+  /* ---------- ENTER KEYS ---------- */
+  ['ladderInput', 'dsInput', 'friendlyInput'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (id === 'ladderInput') window.runLadder();
+        else if (id === 'dsInput') window.runDigitSum();
+        else if (id === 'friendlyInput') window.runFriendly();
+      }
+    });
   });
-  document.getElementById('ladderInput').focus();
-});
+
+})();
 </script>
 
 </body>
