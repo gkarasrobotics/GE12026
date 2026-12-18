@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Γραπτή Εργασία 1 - ΠΛΗΠΡΟ 2026-2027</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; font-family: Arial, sans-serif; color: #fff; }
+body {
+  background: linear-gradient(135deg, #1a0025 0%, #3b0a57 50%, #1a0025 100%);
+  padding: 12px; min-height: 100vh;
+}
+
+/* ==== Διακοσμητικές εικόνες ==== */
+.bg-img {
+  position: fixed; z-index: 1; cursor: zoom-in;
+  transition: transform 0.2s ease;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));
+}
+.bg-img:hover { transform: scale(1.04); }
+.bg-ema      { top: 12px;    left: 12px;  width: clamp(90px, 11vw, 190px);  opacity: 0.92; }
+.bg-code     { top: 12px;    right: 12px; width: clamp(130px, 19vw, 340px); opacity: 0.92; }
+.bg-ikonidio { bottom: 12px; right: 12px; width: clamp(70px, 9vw, 140px);   opacity: 0.9; }
+.bg-code3    { bottom: 12px; left: 12px;  width: clamp(180px, 24vw, 440px); opacity: 0.97; }
+
+/* ==== Header ==== */
+.brand-header {
+  position: relative; z-index: 2;
+  text-align: center; padding: 10px 0 14px;
+}
+.brand-header h1 {
+  font-size: clamp(20px, 3vw, 30px);
+  color: #ffd700; text-shadow: 2px 2px 8px #000; letter-spacing: 1px;
+}
+.brand-header p {
+  font-size: clamp(11px, 1.4vw, 14px);
+  color: #ffd700; margin-top: 4px; font-weight: bold;
+}
+.brand-header .meta {
+  font-size: clamp(10px, 1.2vw, 12px);
+  color: #bbb; margin-top: 6px;
+}
+
+/* ==== Tabs ==== */
+.tabs {
+  position: relative; z-index: 2;
+  display: flex; justify-content: center; gap: 6px;
+  margin: 10px auto 18px; max-width: 900px; flex-wrap: wrap;
+}
+.tab {
+  flex: 1 1 140px; padding: 10px 12px;
+  font-size: clamp(12px, 1.4vw, 14px);
+  font-weight: bold; font-family: Arial, sans-serif;
+  border: 2px solid #8a2be2; border-radius: 8px;
+  background: rgba(36, 0, 47, 0.8); color: #fff;
+  cursor: pointer; transition: all 0.2s;
+}
+.tab:hover { background: rgba(138, 43, 226, 0.4); }
+.tab.active {
+  background: linear-gradient(90deg, #8a2be2, #6a1b9a);
+  border-color: #ffd700; color: #ffd700;
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.4);
+}
+
+/* ==== Main ==== */
+main { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; padding-bottom: 20px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.two-col {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px; align-items: start;
+}
+@media (max-width: 1000px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+
+.col {
+  background: rgba(36, 0, 47, 0.93);
+  border: 3px solid #8a2be2; border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 0 30px rgba(138, 43, 226, 0.5);
+  backdrop-filter: blur(6px);
+}
+.col h2 {
+  color: #ffd700;
+  font-size: clamp(14px, 1.6vw, 16px);
+  margin-bottom: 12px;
+  border-bottom: 2px solid #8a2be2;
+  padding-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.col h2 .badge-title {
+  font-size: 11px; background: #ffd700; color: #24002f;
+  padding: 2px 8px; border-radius: 10px; font-weight: bold;
+}
+
+.subtitle {
+  background: linear-gradient(90deg, #0066ff, #0044cc);
+  color: #000; font-weight: bold;
+  font-size: clamp(12px, 1.4vw, 14px);
+  text-align: center; padding: 8px;
+  border-radius: 6px; border: 2px solid #fff;
+  letter-spacing: 1px; margin-bottom: 12px;
+}
+.hint {
+  font-size: 13px; color: #ccc; margin-bottom: 10px; line-height: 1.5;
+}
+input[type="text"] {
+  width: 100%; padding: 10px;
+  font-size: clamp(15px, 1.8vw, 18px); font-family: Arial, sans-serif;
+  border: 3px solid #8a2be2; border-radius: 8px;
+  background: #0b0b0b; color: #fff;
+  text-align: center; font-weight: bold;
+  margin-bottom: 8px; transition: all 0.2s;
+}
+input[type="text"]:focus {
+  outline: none; border-color: #ffd700;
+  box-shadow: 0 0 14px rgba(255, 215, 0, 0.5);
+}
+input[type="text"]:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-row { display: grid; gap: 7px; margin-bottom: 12px; }
+.btn {
+  padding: 10px 14px;
+  font-size: clamp(12px, 1.4vw, 14px); font-weight: bold;
+  font-family: Arial, sans-serif;
+  border: 2px solid #000; border-radius: 8px;
+  cursor: pointer; color: #000; transition: all 0.15s;
+}
+.btn:hover  { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+.btn:active { transform: translateY(0); }
+.btn-green  { background: linear-gradient(90deg, #22c55e, #16a34a); }
+.btn-yellow { background: linear-gradient(90deg, #ffd700, #ffb700); }
+.btn-red    { background: linear-gradient(90deg, #ef4444, #dc2626); color: #fff; }
+.btn-blue   { background: linear-gradient(90deg, #60a5fa, #3b82f6); }
+.btn-purple { background: linear-gradient(90deg, #a855f7, #7e22ce); color: #fff; }
+
+.output-box {
+  min-height: 60px; padding: 12px;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #000; border-radius: 8px; border: 2px solid #000;
+  font-size: clamp(12px, 1.4vw, 14px);
+  font-weight: bold; line-height: 1.6;
+  font-family: Consolas, "Courier New", monospace;
+  white-space: pre-wrap;
+}
+.output-box.error {
+  background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff;
+}
+.output-box.info {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff;
+}
+
+.ladder-log {
+  max-height: 280px; overflow-y: auto;
+  background: #0b0b0b;
+  border: 2px solid #8a2be2; border-radius: 8px;
+  padding: 10px; margin-top: 8px;
+  font-family: Consolas, monospace; font-size: 13px;
+}
+.ladder-log::-webkit-scrollbar { width: 8px; }
+.ladder-log::-webkit-scrollbar-thumb { background: #8a2be2; border-radius: 4px; }
+
+.log-entry {
+  border-bottom: 1px dashed #444;
+  padding: 6px 0; animation: slideIn 0.25s ease;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.log-entry .log-input {
+  color: #ffd700; font-weight: bold; display: block; margin-bottom: 4px;
+}
+.log-entry .ladder { color: #22c55e; padding-left: 12px; }
+.log-entry .ladder div { padding: 1px 0; }
+
+.result-box {
+  background: rgba(255,255,255,0.1);
+  border: 2px solid #ffd700; border-radius: 8px;
+  padding: 12px; margin-top: 8px;
+  font-family: Consolas, monospace;
+  font-size: clamp(13px, 1.5vw, 15px); line-height: 1.8;
+}
+.result-box strong {
+  color: #ffd700; background: rgba(0,0,0,0.3);
+  padding: 2px 8px; border-radius: 6px;
+}
+
+/* ====== CODE COLUMN ====== */
+.code-window {
+  background: #0b0b0b;
+  border: 2px solid #8a2be2; border-radius: 10px;
+  overflow: hidden;
+}
+.code-titlebar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px;
+  background: linear-gradient(90deg, #3b0a57, #6a1b9a, #3b0a57);
+  border-bottom: 2px solid #8a2be2;
+}
+.dots { display: flex; gap: 5px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.red    { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green  { background: #27c93f; }
+.filename {
+  flex: 1; text-align: center;
+  color: #ffd700; font-size: 12px; font-weight: bold;
+  font-family: Consolas, monospace;
+  word-break: break-all;
+}
+.copy-btn {
+  padding: 6px 14px; font-size: 12px; font-weight: bold;
+  font-family: Arial, sans-serif;
+  background: #ffd700; color: #24002f;
+  border: 2px solid #000; border-radius: 6px;
+  cursor: pointer; transition: all 0.15s;
+  white-space: nowrap;
+}
+.copy-btn:hover { background: #fff; }
+.copy-btn.copied {
+  background: #22c55e; color: #fff;
+}
+
+.code-pre {
+  margin: 0; padding: 14px;
+  max-height: 560px; overflow: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px; line-height: 1.55;
+  color: #e8e8e8; white-space: pre;
+  background: #0b0b0b; tab-size: 4;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.code-pre::-webkit-scrollbar { width: 9px; height: 9px; }
+.code-pre::-webkit-scrollbar-track { background: #1a1a1a; }
+.code-pre::-webkit-scrollbar-thumb { background: #8a2be2; border-radius: 5px; }
+
+/* Syntax highlight */
+.kw  { color: #ff79c6; font-weight: bold; }
+.str { color: #f1fa8c; }
+.cmt { color: #6272a4; font-style: italic; }
+.num { color: #bd93f9; }
+
+/* ==== Task 1 ==== */
+.expr-list { list-style: none; padding: 0; }
+.expr-list li {
+  background: rgba(255,255,255,0.06);
+  border-left: 4px solid #ffd700;
+  padding: 8px 12px; margin-bottom: 6px;
+  border-radius: 4px;
+  font-family: Consolas, monospace;
+  font-size: clamp(12px, 1.3vw, 13px);
+  word-break: break-all;
+}
+.expr-list li .num-label { color: #ffd700; font-weight: bold; margin-right: 8px; }
+
+/* ==== Zoom modal ==== */
+.zoom-modal {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.94); z-index: 1000;
+  justify-content: center; align-items: center;
+  padding: 20px; backdrop-filter: blur(10px); cursor: zoom-out;
+}
+.zoom-modal.show { display: flex; }
+.zoom-modal img {
+  max-width: 96vw; max-height: 88vh; object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(138, 43, 226, 0.8);
+  cursor: default;
+}
+.close-zoom {
+  position: absolute; top: 14px; right: 18px;
+  width: 44px; height: 44px; font-size: 28px; font-weight: bold;
+  background: #ffd700; color: #24002f;
+  border: none; border-radius: 50%; cursor: pointer; line-height: 1;
+}
+.close-zoom:hover { background: #fff; }
+
+/* ==== Mobile ==== */
+@media (max-width: 900px) {
+  .bg-code3 {
+    position: static; display: block;
+    width: min(92vw, 560px);
+    margin: 22px auto 10px; opacity: 1;
+  }
+  .bg-ema  { width: 70px;  opacity: 0.55; }
+  .bg-code { width: 110px; opacity: 0.55; }
+  .bg-ikonidio { width: 60px; opacity: 0.7; }
+}
+@media (max-width: 480px) {
+  body { padding: 8px; }
+  .bg-ema  { width: 55px;  opacity: 0.45; }
+  .bg-code { width: 90px;  opacity: 0.45; }
+  .bg-ikonidio { width: 50px; opacity: 0.6; }
+  .tab { padding: 8px 6px; font-size: 11px; flex: 1 1 100px; }
+  .code-pre { font-size: 11.5px; max-height: 420px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Διακοσμητικές εικόνες -->
+<img class="bg-img bg-ema"      src="ema.ico"      alt="ΕΑΠ" onclick="zoomImage(this.src)" onerror="this.style.display='none'">
+<img class="bg-img bg-code"     src="code.ico"     alt="Tank" onclick="zoomImage(this.src)" onerror="this.style.display='none'">
+<img class="bg-img bg-ikonidio" src="ikonidio.ico" alt="Logo" onclick="zoomImage(this.src)" onerror="this.style.display='none'">
+
+<header class="brand-header">
+  <h1>Γραπτή Εργασία 1</h1>
+  <p>ΠΛΗΠΡΟ · ΗΛΕ 57 · 2026-2027</p>
+  <p class="meta">ΠΑΝΑΓΙΩΤΗΣ ΓΚΑΡΑΣ · Προθεσμία: 04/11/2026</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="task1">📐 ΥΠΟΕΡΓΑΣΙΑ 1</button>
+  <button class="tab" data-tab="task2">🪜 ΥΠΟΕΡΓΑΣΙΑ 2</button>
+  <button class="tab" data-tab="task3a">🔢 ΥΠΟΕΡΓΑΣΙΑ 3A</button>
+  <button class="tab" data-tab="task3b">🔍 ΥΠΟΕΡΓΑΣΙΑ 3B</button>
+</nav>
+
+<main>
+
+  <!-- ============ ΥΠΟΕΡΓΑΣΙΑ 1 ============ -->
+  <section id="task1" class="tab-panel active">
+    <div class="two-col">
+      <div class="col">
+        <h2>📐 Εκφράσεις <span class="badge-title">Ζητούμενα</span></h2>
+        <div class="subtitle">ΥΠΟΕΡΓΑΣΙΑ 1 - Εκφράσεις &amp; Τελεστές</div>
+        <div class="hint">Οι απαντήσεις στα κίτρινα κελιά της εργασίας:</div>
+        <h3 style="color:#ffd700;margin:10px 0 8px;font-size:14px;">Μέρος Α - Συνθήκες</h3>
+        <ul class="expr-list">
+          <li><span class="num-label">(α)</span>age >= 18 and age <= 27</li>
+          <li><span class="num-label">(β)</span>parking_place % 5 == 0 and parking_place % 6 != 0</li>
+          <li><span class="num-label">(γ)</span>weight % 50 == 0 and weight <= 5000</li>
+          <li><span class="num-label">(δ)</span>final_price = price - price * 15/100 + (price - price * 15/100) * 24/100</li>
+          <li><span class="num-label">(ε)</span>temp &lt; 19.5 or temp &gt; 27.5</li>
+        </ul>
+        <h3 style="color:#ffd700;margin:14px 0 8px;font-size:14px;">Μέρος Β - Αριθμητικές</h3>
+        <ul class="expr-list">
+          <li><span class="num-label">(α)</span>3 * x ** 2 + 4 * y // 2 - z % 3</li>
+          <li><span class="num-label">(β)</span>(a + b) * (c - d) / (e ** 2 + f * g)</li>
+          <li><span class="num-label">(γ)</span>(x // y % z) ** (a + b)</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h2>🐍 Κώδικας Python <span class="badge-title">Αντίγραψε</span></h2>
+        <div class="code-window">
+          <div class="code-titlebar">
+            <div class="dots">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="filename">ΥΠΟΕΡΓΑΣΙΑ_1.py</div>
+            <button class="copy-btn" onclick="copyCode('py_task1', this)">📋 Αντιγραφή</button>
+          </div>
+          <pre class="code-pre"><code id="code_task1"></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ΥΠΟΕΡΓΑΣΙΑ 2 ============ -->
+  <section id="task2" class="tab-panel">
+    <div class="two-col">
+      <div class="col">
+        <h2>🪜 Σκάλα Αριθμών <span class="badge-title">Εκτέλεση</span></h2>
+        <div class="subtitle">ΣΚΑΛΑ ΑΡΙΘΜΩΝ</div>
+        <div class="hint">Δώστε αριθμό 1-9 για να δείτε τη σκάλα, ή 0 για έξοδο.</div>
+        <input type="text" id="ladderInput" placeholder="1-9 ή 0" maxlength="2" inputmode="numeric" autocomplete="off">
+        <div class="btn-row">
+          <button class="btn btn-green" onclick="runLadder()">▶ Υποβολή</button>
+          <button class="btn btn-yellow" onclick="resetLadder()">🔄 Επανεκκίνηση</button>
+        </div>
+        <div id="ladderOutput"></div>
+        <div class="ladder-log" id="ladderLog"></div>
+      </div>
+      <div class="col">
+        <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
+        <div class="code-window">
+          <div class="code-titlebar">
+            <div class="dots">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="filename">ΥΠΟΕΡΓΑΣΙΑ 2 (ΣΚΑΛΑ ΑΡΙΘΜΩΝ).py</div>
+            <button class="copy-btn" onclick="copyCode('py_task2', this)">📋 Αντιγραφή</button>
+          </div>
+          <pre class="code-pre"><code id="code_task2"></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ΥΠΟΕΡΓΑΣΙΑ 3A ============ -->
+  <section id="task3a" class="tab-panel">
+    <div class="two-col">
+      <div class="col">
+        <h2>🔢 Άθροισμα Ψηφίων <span class="badge-title">Εκτέλεση</span></h2>
+        <div class="subtitle">Άθροισμα Ψηφίων &amp; Μεγαλύτερο Ψηφίο</div>
+        <div class="hint">Δώστε ακέραιο n από 10 έως 100000.</div>
+        <input type="text" id="dsInput" placeholder="π.χ. 1500" maxlength="6" inputmode="numeric" autocomplete="off">
+        <div class="btn-row">
+          <button class="btn btn-blue" onclick="runDigitSum()">▶ Υπολογισμός</button>
+        </div>
+        <div id="dsOutput" class="output-box">Αποτελέσματα θα εμφανιστούν εδώ...</div>
+      </div>
+      <div class="col">
+        <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
+        <div class="code-window">
+          <div class="code-titlebar">
+            <div class="dots">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="filename">ΥΠΟΕΡΓΑΣΙΑ 3A(Άθροισμα Ψηφίων).py</div>
+            <button class="copy-btn" onclick="copyCode('py_task3a', this)">📋 Αντιγραφή</button>
+          </div>
+          <pre class="code-pre"><code id="code_task3a"></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ΥΠΟΕΡΓΑΣΙΑ 3B ============ -->
+  <section id="task3b" class="tab-panel">
+    <div class="two-col">
+      <div class="col">
+        <h2>🔍 Αναζήτηση <span class="badge-title">Εκτέλεση</span></h2>
+        <div class="subtitle">Αναζήτηση στο [10, 100000]</div>
+        <div class="hint">Βρες όλους τους αριθμούς στο διάστημα 10-100000 με άθροισμα ψηφίων = 20.</div>
+        <div class="btn-row">
+          <button class="btn btn-purple" onclick="runSearch()">▶ Εκτέλεση</button>
+        </div>
+        <div id="searchOutput" class="output-box">Πάτα «Εκτέλεση» για να ξεκινήσει η αναζήτηση...</div>
+      </div>
+      <div class="col">
+        <h2>🐍 Κώδικας Python <span class="badge-title">.py</span></h2>
+        <div class="code-window">
+          <div class="code-titlebar">
+            <div class="dots">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="filename">ΥΠΟΕΡΓΑΣΙΑ 3Β.py</div>
+            <button class="copy-btn" onclick="copyCode('py_task3b', this)">📋 Αντιγραφή</button>
+          </div>
+          <pre class="code-pre"><code id="code_task3b"></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Η κάτω-αριστερή εικόνα (code3) -->
+<img class="bg-img bg-code3" src="code3.ico" alt="Περιγραφή" onclick="zoomImage(this.src)" onerror="this.style.display='none'">
+
+<!-- Zoom modal -->
+<div class="zoom-modal" id="zoomModal" onclick="if(event.target===this)closeZoom()">
+  <button class="close-zoom" onclick="closeZoom()">×</button>
+  <img id="zoomImg" src="" alt="">
+</div>
+
+<!-- ============ PYTHON CODE (raw, κρυμμένα) ============ -->
+
+<script type="text/plain" id="py_task1">
+# (α) Συνθήκες
+age >= 18 and age <= 27
+parking_place % 5 == 0 and parking_place % 6 != 0
+weight % 50 == 0 and weight <= 5000
+final_price = price - price * 15/100 + (price - price * 15/100) * 24/100
+temp < 19.5 or temp > 27.5
+
+# (β) Αριθμητικές
+3 * x ** 2 + 4 * y // 2 - z % 3
+(a + b) * (c - d) / (e ** 2 + f * g)
+(x // y % z) ** (a + b)
+</script>
+
+<script type="text/plain" id="py_task2">
+print("ΣΚΑΛΑ ΑΡΙΘΜΩΝ")
+
+while True:
+    n = int(input("Δώστε έναν αριθμό από 1 έως 9, ή 0 για έξοδο: "))
+    
+    # Έλεγχος εγκυρότητας εισόδου (αμυντικός προγραμματισμός)
+    while n != 0 and (n < 1 or n > 9):
+        n = int(input("Δώστε έναν αριθμό από 1 έως 9, ή 0 για έξοδο: "))
+    
+    # Έξοδος από το πρόγραμμα
+    if n == 0:
+        break
+    
+    # Εκτύπωση της σκάλας αριθμών
+    for i in range(1, n + 1):
+        for j in range(1, i + 1):
+            print(j, end=" ")
+        print()
+
+print("Τέλος Προγράμματος")
+</script>
+
+<script type="text/plain" id="py_task3a">
+# Αμυντικός έλεγχος εισόδου
+n = int(input("Δώστε το n (10-100000): "))
+while n < 10 or n > 100000:
+    n = int(input("Δώστε το n (10-100000): "))
+
+num = n #Εκχωρούμε την μεταβλητή n στην μεταβλητή num
+
+digit_sum = 0 #Αρχικοποίηση του αθροίσματος με την τιμή 0
+
+largest_digit = 0 #Αρχικοποίηση του μεγαλύτερου ψηφίου με την τιμή 0
+
+# Επεξεργασία ψηφίων αποκλειστικά με % 10 και // 10
+while num > 0:
+    digit = num % 10          # εύρεση τελευταίου ψηφίου
+    digit_sum += digit        # άθροιση
+    if digit > largest_digit:
+        largest_digit = digit # ενημέρωση μέγιστου ψηφίου
+    num = num // 10           # αφαίρεση τελευταίου ψηφίου
+
+print(f"Άθροισμα ψηφίων: {digit_sum}")
+print(f"Μεγαλύτερο ψηφίο: {largest_digit}")
+</script>
+
+<script type="text/plain" id="py_task3b">
+count = 0
+smallest = None
+largest = None
+# Προκαθορισμένος αριθμός επαναλήψεων
+for n in range(10, 100001):
+    num = n 
+    digit_sum = 0
+    
+    # Υπολογισμός αθροίσματος ψηφίων
+    while num > 0:
+        digit_sum += num % 10
+        num = num // 10
+        
+    if digit_sum == 20:
+        count += 1
+        if smallest is None:
+            smallest = n
+        largest = n
+
+print(f"Πλήθος αριθμών: {count}")
+print(f"Μικρότερος αριθμός:  {smallest}")
+print(f"Μεγαλύτερος αριθμός: {largest}")
+</script>
+
+<!-- ============ JAVASCRIPT ============ -->
+
+<script>
+/* ====== SYNTAX HIGHLIGHTER (ΔΙΟΡΘΩΜΕΝΟ) ====== */
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function highlightPython(code) {
+  try {
+    const tokenRe = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(#[^\n]*)|\b(def|return|if|elif|else|for|while|in|not|and|or|True|False|None|try|except|global|import|from|class|with|as|pass|break|continue|lambda|yield|is|range|print|input|int|str|float|bool|len)\b|(\b\d+(?:\.\d+)?\b)/g;
+    let result = '';
+    let lastIndex = 0;
+    let m;
+    while ((m = tokenRe.exec(code)) !== null) {
+      result += escapeHtml(code.slice(lastIndex, m.index));
+      if (m[1]) {
+        result += '<span class="str">' + escapeHtml(m[1]) + '</span>';
+      } else if (m[2]) {
+        result += '<span class="cmt">' + escapeHtml(m[2]) + '</span>';
+      } else if (m[3]) {
+        result += '<span class="kw">' + m[3] + '</span>';
+      } else if (m[4]) {
+        result += '<span class="num">' + m[4] + '</span>';
+      }
+      lastIndex = m.index + m[0].length;
+    }
+    result += escapeHtml(code.slice(lastIndex));
+    return result;
+  } catch (e) {
+    // Fallback: αν κάτι πάει στραβά, δείξε σκέτο κείμενο
+    return escapeHtml(code);
+  }
+}
+
+/* ====== COPY CODE ====== */
+async function copyCode(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) { alert('Σφάλμα: δεν βρέθηκε ο κώδικας.'); return; }
+  const code = el.textContent.trim();
+  try {
+    await navigator.clipboard.writeText(code);
+    btn.textContent = '✓ Αντιγράφηκε';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 Αντιγραφή';
+      btn.classList.remove('copied');
+    }, 1800);
+  } catch (e) {
+    // Fallback για browsers που δεν επιτρέπουν clipboard API
+    const ta = document.createElement('textarea');
+    ta.value = code;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      btn.textContent = '✓ Αντιγράφηκε';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Αντιγραφή';
+        btn.classList.remove('copied');
+      }, 1800);
+    } catch (err) {
+      alert('Δεν ήταν δυνατή η αντιγραφή. Επίλεξε τον κώδικα χειροκίνητα.');
+    }
+    document.body.removeChild(ta);
+  }
+}
+
+/* ====== TABS ====== */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+/* ====== ΥΠΟΕΡΓΑΣΙΑ 2 - LADDER ====== */
+let ladderRunning = true;
+
+function runLadder() {
+  const input = document.getElementById('ladderInput');
+  const out = document.getElementById('ladderOutput');
+  const log = document.getElementById('ladderLog');
+  const val = input.value.trim();
+
+  if (!ladderRunning) {
+    out.className = 'output-box info';
+    out.textContent = 'Το πρόγραμμα έχει τερματίσει. Πάτα «Επανεκκίνηση».';
+    return;
+  }
+
+  if (!/^\d+$/.test(val)) {
+    out.className = 'output-box error';
+    out.textContent = 'Γράψε έναν ακέραιο από 1 έως 9, ή 0 για έξοδο.';
+    input.value = ''; input.focus(); return;
+  }
+
+  const n = parseInt(val, 10);
+
+  if (n === 0) {
+    ladderRunning = false;
+    out.className = 'output-box';
+    out.textContent = 'Τέλος Προγράμματος';
+    log.innerHTML += '<div class="log-entry"><span class="log-input">n = 0</span><div class="ladder">Τέλος Προγράμματος</div></div>';
+    log.scrollTop = log.scrollHeight;
+    input.value = ''; input.disabled = true;
+    return;
+  }
+
+  if (n < 1 || n > 9) {
+    out.className = 'output-box error';
+    out.textContent = 'Μη έγκυρος αριθμός. Δώσε 1-9 ή 0 για έξοδο.';
+    input.value = ''; input.focus(); return;
+  }
+
+  let html = '<div class="ladder">';
+  for (let i = 1; i <= n; i++) {
+    let line = '';
+    for (let j = 1; j <= i; j++) line += j + ' ';
+    html += '<div>' + line.trim() + '</div>';
+  }
+  html += '</div>';
+
+  log.innerHTML += `<div class="log-entry"><span class="log-input">n = ${n}</span>${html}</div>`;
+  log.scrollTop = log.scrollHeight;
+
+  out.className = 'output-box';
+  out.textContent = 'Το μάθημα καταχωρίστηκε. Βάλε το επόμενο (1-9 ή 0).';
+  input.value = ''; input.focus();
+}
+
+function resetLadder() {
+  ladderRunning = true;
+  document.getElementById('ladderLog').innerHTML = '';
+  const out = document.getElementById('ladderOutput');
+  out.className = 'output-box'; out.textContent = '';
+  const input = document.getElementById('ladderInput');
+  input.value = ''; input.disabled = false; input.focus();
+}
+
+/* ====== ΥΠΟΕΡΓΑΣΙΑ 3A - DIGIT SUM ====== */
+function runDigitSum() {
+  const input = document.getElementById('dsInput');
+  const out = document.getElementById('dsOutput');
+  const val = input.value.trim();
+
+  if (!/^\d+$/.test(val)) {
+    out.className = 'output-box error';
+    out.textContent = 'Δώσε ακέραιο n (10-100000).';
+    return;
+  }
+  const n = parseInt(val, 10);
+
+  if (n < 10 || n > 100000) {
+    out.className = 'output-box error';
+    out.textContent = 'Το n πρέπει να είναι μεταξύ 10 και 100000.';
+    return;
+  }
+
+  let num = n, digitSum = 0, largest = 0;
+  while (num > 0) {
+    const digit = num % 10;
+    digitSum += digit;
+    if (digit > largest) largest = digit;
+    num = Math.floor(num / 10);
+  }
+
+  out.className = 'output-box';
+  out.innerHTML = `
+    <div class="result-box">
+      <div>Άθροισμα ψηφίων: <strong>${digitSum}</strong></div>
+      <div>Μεγαλύτερο ψηφίο: <strong>${largest}</strong></div>
+    </div>
+  `;
+}
+
+/* ====== ΥΠΟΕΡΓΑΣΙΑ 3B - SEARCH ====== */
+function runSearch() {
+  const out = document.getElementById('searchOutput');
+  out.className = 'output-box info';
+  out.innerHTML = 'Υπολογισμός... ⏳';
+
+  setTimeout(() => {
+    let count = 0, smallest = null, largest = null;
+    for (let n = 10; n <= 100000; n++) {
+      let num = n, digitSum = 0;
+      while (num > 0) {
+        digitSum += num % 10;
+        num = Math.floor(num / 10);
+      }
+      if (digitSum === 20) {
+        count++;
+        if (smallest === null) smallest = n;
+        largest = n;
+      }
+    }
+    out.className = 'output-box';
+    out.innerHTML = `
+      <div class="result-box">
+        <div>Πλήθος αριθμών: <strong>${count}</strong></div>
+        <div>Μικρότερος αριθμός: <strong>${smallest}</strong></div>
+        <div>Μεγαλύτερος αριθμός: <strong>${largest}</strong></div>
+      </div>
+    `;
+  }, 50);
+}
+
+/* ====== ZOOM ====== */
+function zoomImage(src) {
+  document.getElementById('zoomImg').src = src;
+  document.getElementById('zoomModal').classList.add('show');
+}
+function closeZoom() {
+  document.getElementById('zoomModal').classList.remove('show');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeZoom();
+});
+
+/* ====== ENTER KEY ====== */
+document.getElementById('ladderInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); runLadder(); }
+});
+document.getElementById('dsInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); runDigitSum(); }
+});
+
+/* ====== INIT: γέμισε τον κώδικα ====== */
+window.addEventListener('load', () => {
+  const mapping = [
+    ['py_task1',  'code_task1'],
+    ['py_task2',  'code_task2'],
+    ['py_task3a', 'code_task3a'],
+    ['py_task3b', 'code_task3b'],
+  ];
+  mapping.forEach(([srcId, dstId]) => {
+    const src = document.getElementById(srcId);
+    const dst = document.getElementById(dstId);
+    if (!src || !dst) return;
+    const raw = src.textContent.replace(/^\n+/, '').trim();
+    dst.innerHTML = highlightPython(raw);
+  });
+  document.getElementById('ladderInput').focus();
+});
+</script>
+
+</body>
+</html>
